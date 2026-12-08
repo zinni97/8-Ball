@@ -16,7 +16,8 @@ VOICE: a late-night pool hall: warm wood, deep felt, a little swagger.
 IDEA: the table itself under a hanging lamp; the page is the room around it.
 PICTURE: the full table, rails, leather-lined pockets, diamonds and shaded rolling balls, filling the screen.
 COLOUR and TYPE: walnut and felt green from the table, chalk blue accent; Archivo Black + DM Sans.
-LAYOUT: players on top, table in the middle, spin and power under the thumb; sidebar in phone landscape.
+LAYOUT: players on top, table in the middle; power, fine-aim wheel and spin under the thumbs, beside the
+  table when that leaves it bigger (checked on every resize); sidebar in phone landscape. Nothing floats on the felt.
 */
 :root{color-scheme:light dark;
   --bg:light-dark(#ece5d9,#110e0c);--ink:light-dark(#1d1612,#f2ebe1);--muted:light-dark(#6b5d52,#a89a8c);
@@ -32,7 +33,7 @@ body{background:radial-gradient(ellipse 80% 60% at 50% 45%,light-dark(#f7f1e6,#2
 .top{grid-area:top;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);grid-template-areas:"p0 mid p1";gap:10px;align-items:center}
 #p0{grid-area:p0}#p1{grid-area:p1}.mid{grid-area:mid;text-align:center}
 h1{font:400 26px/1.05 "Archivo Black",sans-serif;margin:0}
-#msg{margin:2px 0 0;color:var(--muted);font-size:14px;min-height:2.9em}
+#msg{margin:2px 0 0;color:var(--muted);font-size:14px;line-height:1.4;height:40px;overflow:hidden}
 .pl{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;display:grid;gap:2px;transition:border-color .2s,box-shadow .2s}
 .pl.on{border-color:var(--chalk);box-shadow:0 0 0 3px color-mix(in srgb,var(--chalk) 25%,transparent)}
 .pl b{font-weight:800;font-size:15px}
@@ -50,12 +51,16 @@ button{font:600 14px "DM Sans",sans-serif;color:var(--ink);background:var(--card
 button:focus-visible,.power:focus-visible,.spball:focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
 button:disabled{opacity:.5;cursor:default}
 .pri{background:var(--chalk);color:#fff;border-color:transparent;font-weight:800}
-.nudge{width:48px;height:56px;font-size:24px;line-height:1;padding:0;flex:none}
+.wheel{position:relative;flex:0 1 150px;height:56px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);touch-action:none;cursor:ew-resize;overflow:hidden}
+.wg{position:absolute;inset:8px 24px;border-radius:6px;background:linear-gradient(90deg,transparent 6px,color-mix(in srgb,var(--ink) 34%,transparent) 6px) var(--wo,0px) 0/9px 100% repeat-x,color-mix(in srgb,var(--ink) 7%,var(--card));
+  -webkit-mask:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);mask:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent)}
+.wa,.wb{position:absolute;top:0;bottom:0;width:24px;display:grid;place-items:center;font:600 22px/1 "DM Sans",sans-serif;font-style:normal;color:var(--muted);pointer-events:none}
+.wa{left:0}.wb{right:0}
 .spinbtn{width:56px;height:56px;flex:none;padding:0;border-radius:50%;position:relative;background:radial-gradient(circle at 36% 30%,#fff,#ece7db 58%,#b9b2a2);border:1.5px solid var(--line)}
 .spinbtn i{position:absolute;width:11px;height:11px;border-radius:50%;background:#d62a1e;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px rgba(255,255,255,.85)}
 .power{flex:1;position:relative;height:56px;border-radius:14px;overflow:hidden;background:var(--card);border:1.5px solid var(--line);touch-action:none;cursor:ew-resize;display:grid;place-items:center}
-.fill{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#3aa86b,#e3b43a 60%,#d9442e)}
-.tick{position:absolute;bottom:0;width:0;height:0;margin-left:-6px;border:6px solid transparent;border-bottom:7px solid var(--muted);opacity:.6}
+.fill{position:absolute;inset:0;background:linear-gradient(90deg,#3aa86b,#e3b43a 60%,#d9442e);clip-path:inset(0 calc((1 - var(--p,0)) * 100%) 0 0)}
+.tick{position:absolute;bottom:0;left:calc(var(--lp,.5) * 100%);width:0;height:0;margin-left:-6px;border:6px solid transparent;border-bottom:7px solid var(--muted);opacity:.6}
 .power span{position:relative;font-size:13px;font-weight:600;color:var(--muted);text-align:center;padding:0 8px}
 .power.live span{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -64,7 +69,8 @@ button:disabled{opacity:.5;cursor:default}
 .seg button{flex:1;border:0;border-radius:0;background:var(--card)}
 .seg button+button{border-left:1.5px solid var(--line)}
 .seg button[aria-pressed=true]{background:var(--chalk);color:#fff}
-.peek{position:absolute;left:10px;top:10px;z-index:2;font-size:13px;min-height:40px;border-radius:999px;padding:0 16px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.peek{flex:none;width:56px;height:56px;padding:0;border-radius:14px;display:grid;place-items:center;align-content:center;gap:2px;line-height:1}
+.peek b{font-size:11px;font-weight:800;white-space:nowrap}
 .peek.on{background:var(--chalk);color:#fff;border-color:transparent}
 .peek[hidden]{display:none}
 .spinpick{position:absolute;left:10px;bottom:10px;z-index:3;width:212px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 12px 40px rgba(0,0,0,.35);display:grid;gap:8px}
@@ -157,21 +163,54 @@ button:disabled{opacity:.5;cursor:default}
 .seg.sm{min-width:0}.seg.sm button{min-height:42px;font-size:13px;padding:0 4px}
 @media(max-width:700px){
   .top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"p0 p1" "mid mid";gap:6px 8px}
-  h1{display:none}#msg{min-height:2.9em;font-size:13px}
+  h1{display:none}
   .pl{padding:6px 10px}.row{flex-wrap:nowrap}.row button{padding:0 10px;font-size:13px}.seg{min-width:0}
-  .shoot{gap:6px}.nudge{width:42px}.spinbtn{width:52px;height:52px}
+  .shoot{gap:6px}.wheel{flex-basis:96px}.spinbtn{width:52px;height:52px}.peek{width:52px}
+  #msg{font-size:13px;height:37px}
 }
 @media(max-width:480px){.lg{display:none}.seg button{padding:0 3px;white-space:nowrap}.gear{display:block}.stx{display:none}#setbtn{width:46px;flex:none;justify-content:center;padding:0}}
-@media(orientation:landscape) and (max-height:560px){
-  .app{grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:minmax(0,1fr);grid-template-areas:"table side"}
-  .side{display:flex;flex-direction:column;justify-content:space-between;gap:8px;grid-area:side;min-height:0}
-  .top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"p0 p1" "mid mid";gap:6px}
-  h1{display:none}#msg{font-size:13px;min-height:0}.pl{padding:6px 10px}
-  .row{flex-wrap:wrap}.seg{flex-basis:100%;min-width:0}.row>button{flex:1;padding:0 8px}
-  .power,.nudge{height:50px}.nudge{width:40px}.spinbtn{width:50px;height:50px}.shoot{gap:6px}
-  .av{width:34px;height:34px}.pl.hasav{column-gap:7px}
-  .spinpick{width:190px;padding:10px;gap:6px}.spball{width:104px;height:104px}.splbl{display:none}
-}
+@media(max-width:360px){.seg button,.row>button{font-size:12.5px}.seg button{padding:0 2px}}
+@media(max-width:330px){.seg button,.row>button{font-size:11.5px}}
+.mnbtn{display:none;align-items:center;justify-content:center;gap:6px;padding:0 8px}
+#mnbody .row{display:grid;gap:10px}#mnbody .seg{min-width:0}
+/* side layout: power down the left, spin, fine-aim wheel and peek down the right */
+.app.sl{grid-template-columns:44px minmax(0,1fr) 44px;grid-template-rows:auto auto minmax(0,1fr) auto auto;column-gap:5px;
+  padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right));
+  grid-template-areas:"top top top" "pw table sp" "pw table wh" "pw table pk" "row row row"}
+.app.sl .ctl,.app.sl .shoot{display:contents}
+.app.sl .row{grid-area:row}
+.app.sl .power{grid-area:pw;height:auto;cursor:ns-resize}
+.app.sl .fill{background:linear-gradient(180deg,#3aa86b,#e3b43a 60%,#d9442e);clip-path:inset(0 0 calc((1 - var(--p,0)) * 100%) 0)}
+.app.sl .tick{bottom:auto;left:0;top:calc(var(--lp,.5) * 100%);margin:-6px 0 0;border:6px solid transparent;border-left:7px solid var(--muted)}
+.app.sl .power{place-items:end center;background:linear-gradient(90deg,transparent 40%,color-mix(in srgb,var(--ink) 8%,transparent) 50%,transparent 60%),var(--card)}
+.app.sl .power span{writing-mode:vertical-rl;padding:10px 0;font-size:12px}
+.app.sl .power.live span{align-self:start}
+.stick{display:none}
+.app.sl .stick{display:block;position:absolute;left:50%;top:10px;height:48%;width:7px;margin-left:-3.5px;border-radius:4px 4px 2px 2px;pointer-events:none;
+  background:linear-gradient(#3b7bd8 0 5px,#f3e2bf 5px,#d6a96a 60%,#2b1a10 61%,#4a2a17);box-shadow:1px 2px 3px rgba(0,0,0,.3);transform:translateY(calc(var(--p,0) * 55%))}
+.app.sl .spinbtn{grid-area:sp;width:44px;height:44px}
+.app.sl .wheel{grid-area:wh;height:auto;cursor:ns-resize}
+.app.sl .wg{inset:24px 8px;background:linear-gradient(180deg,transparent 6px,color-mix(in srgb,var(--ink) 34%,transparent) 6px) 0 var(--wo,0px)/100% 9px repeat-y,color-mix(in srgb,var(--ink) 7%,var(--card));
+  -webkit-mask:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
+.app.sl .wa,.app.sl .wb{left:0;right:0;width:auto;height:24px;transform:rotate(90deg)}
+.app.sl .wa{top:0;bottom:auto}.app.sl .wb{top:auto;bottom:0}
+.app.sl .peek{grid-area:pk;width:44px;height:50px}
+/* phone landscape: cards at the top of the side columns, the message over the table, mode buttons in a menu */
+.app.sl.ls{grid-template-columns:var(--sw,88px) minmax(0,1fr) var(--sw,88px);grid-template-rows:auto auto minmax(0,1fr) auto;
+  grid-template-areas:"p0 mid p1" "pw table sp" "pw table wh" "mn table pk";gap:6px;
+  padding:calc(6px + env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+.app.ls .top{display:contents}
+.app.ls h1{display:none}.app.ls .mid{align-self:center}.app.ls #msg{margin:0;font-size:13px;height:37px}
+.app.ls .pl{padding:4px 7px;border-radius:12px;gap:1px}.app.ls .pl b{font-size:13px}.app.ls .grp{font-size:11px;line-height:1.2}
+.app.ls .d{width:9px;height:9px}.app.ls .dots{gap:2px}
+.app.ls:not(.lw) .pl.hasav{grid-template-columns:minmax(0,1fr)}.app.ls:not(.lw) .pl.hasav .av{display:none}.app.lw .av{width:30px;height:30px}.app.lw .av .ed{width:15px;height:15px}
+.app.ls .power,.app.ls .wheel{width:auto}.app.ls .spinbtn{justify-self:center}.app.ls .peek{width:auto;height:44px}
+.app.ls .mnbtn{display:flex;grid-area:mn}
+.app.ls .power span{display:none}.app.ls .power.live span{display:block}
+.app.ls .pl{padding:4px 6px}.app.ls .pl b{font-size:12.5px}
+.app.sl.ls.lw{grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"p0 table p1" "pw table mid" "pw table sp" "pw table wh" "mn table pk"}
+.app.lw .mid{align-self:start;text-align:left}.app.lw .spinbtn{justify-self:start}.app.lw #msg{height:70px;font-size:12.5px;line-height:1.35}
+.app.ls .spinpick{width:190px;padding:10px;gap:6px}.app.ls .spball{width:104px;height:104px}.app.ls .splbl{display:none}
 @media(prefers-reduced-motion:reduce){#over,.wincard,.winav svg,.av>svg,.avbig svg{animation:none!important}}
 </style>
 </head>
@@ -186,13 +225,14 @@ button:disabled{opacity:.5;cursor:default}
     <div class="ctl">
       <div class="shoot">
         <button class="spinbtn" id="spinbtn" aria-label="Cue ball spin" aria-expanded="false"><i id="spindot"></i></button>
-        <button class="nudge" id="nl" aria-label="Nudge aim one way">‹</button>
+        <button id="peek" class="peek" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 5C6.6 5 2.7 9.1 1.4 12c1.3 2.9 5.2 7 10.6 7s9.3-4.1 10.6-7C21.3 9.1 17.4 5 12 5zm0 11.6a4.6 4.6 0 1 1 0-9.2 4.6 4.6 0 0 1 0 9.2zm0-2.4a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z"/></svg><b id="peekn"></b></button>
+        <div class="wheel" id="wheel" role="slider" tabindex="0" aria-label="Fine aim. Drag along the wheel, tap or hold an end, or use the arrow keys." title="Fine aim: drag along the wheel, or tap an end" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"><i class="wg"></i><i class="wa" aria-hidden="true">‹</i><i class="wb" aria-hidden="true">›</i></div>
         <div class="power" id="power" role="slider" tabindex="0" aria-label="Shot power" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div class="fill" id="fill"></div><i class="tick" id="tick"></i><span id="ptxt">Slide for power, let go to shoot</span>
+          <div class="fill" id="fill"></div><i class="stick" aria-hidden="true"></i><i class="tick" id="tick"></i><span id="ptxt">Slide for power, let go to shoot</span>
         </div>
-        <button class="nudge" id="nr" aria-label="Nudge aim the other way">›</button>
       </div>
-      <div class="row">
+      <button id="mnbtn" class="mnbtn" aria-label="Menu: game mode, settings and new game"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>Menu</button>
+      <div class="row" id="ctlrow">
         <div class="seg" id="modes"><button data-m="cpu" aria-pressed="true"><span class="lg">vs </span>Computer</button><button data-m="two" aria-pressed="false">2 players</button><button data-m="online" aria-pressed="false">Online</button></div>
         <button id="setbtn" aria-label="Settings"><svg class="gear" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.4-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3.3h-4L10.7 6a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.4L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1a7.6 7.6 0 0 0 1.7 1l.3 2.7h4l.3-2.7a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.4zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg><span class="stx">Settings</span></button>
         <button id="new">New<span class="lg"> game</span></button>
@@ -201,7 +241,6 @@ button:disabled{opacity:.5;cursor:default}
   </div>
   <div class="tw" id="tw">
     <canvas id="cv" aria-label="Pool table. Press on the table to aim."></canvas>
-    <button id="peek" class="peek" hidden></button>
     <div id="spinpick" class="spinpick" hidden>
       <div class="sphead"><b>Spin</b><span id="spinlbl">Center ball</span></div>
       <div class="spball" id="spball" tabindex="0" role="slider" aria-label="Where the cue hits the ball. Arrow keys move it." aria-valuetext="Center ball">
@@ -223,6 +262,12 @@ button:disabled{opacity:.5;cursor:default}
   <canvas id="fw"></canvas>
   <div class="wincard" role="dialog" aria-labelledby="ot"><div id="owav" class="winav"></div><h2 id="ot"></h2><p id="op"></p><button id="again" class="pri">Play again</button></div>
   <canvas id="fx"></canvas>
+</div>
+<div id="mnm" class="modal" hidden>
+  <div class="card oncard" role="dialog" aria-modal="true" aria-labelledby="mnt">
+    <div class="avhead"><h2 id="mnt">Menu</h2><button id="mndone" class="pri">Done</button></div>
+    <div id="mnbody"></div>
+  </div>
 </div>
 <div id="onm" class="modal" hidden>
   <div class="card oncard" role="dialog" aria-modal="true" aria-labelledby="ont">
@@ -441,7 +486,7 @@ function judge(rec,pl,brk,own){
   return {g,foul,cueIn,eightIn,obj};
 }
 function shoot(p,sp=spin){
-  const c=balls[0];lastPow=p;$('tick').style.left=p*100+'%';
+  const c=balls[0];lastPow=p;powerEl.style.setProperty('--lp',p);
   shot={first:null,potted:[],brk:isBreak,own:groups[cur]?left(groups[cur]):-1};
   if(mode==='online')netShoot(p,sp);
   hand=false;kitchen=false;peekOn=false;launch(c,aim,p,sp);moving=true;sound('cue',300+p*1500);
@@ -496,7 +541,10 @@ function finish(w,text){
   $('over').hidden=false;say(text);$('again').focus({preventScroll:true});
   if(lost){stopShow();sadTrombone()}else celebrate();
 }
-const say=t=>{msgEl.textContent=t};
+const say=t=>{msgEl.textContent=t;fitMsg()};
+/* layout check: the message box has a fixed height so the table never jumps; long text shrinks to fit */
+function fitMsg(){const m=msgEl;m.style.fontSize='';let f=parseFloat(getComputedStyle(m).fontSize);
+  while(m.scrollHeight>m.clientHeight+1&&f>11){f-=.5;m.style.fontSize=f+'px'}}
 function panels(){
   const two=mode!=='cpu',on=online();
   for(const p of [0,1]){
@@ -824,33 +872,81 @@ function frame(t){
 function syncUI(){
   const lim=set.ext===1||set.ext===2,show=lim&&canShoot(),k=[show,peeks[cur],peekOn,canShoot()].join('|');
   if(k===uiKey)return;uiKey=k;
-  const pk=$('peek');pk.hidden=!show;pk.classList.toggle('on',peekOn);
-  pk.textContent=peekOn?'Long guide on for this shot':`Peek at long guide · ${peeks[cur]} left`;
+  const pk=$('peek'),pt=peekOn?'Long guide on for this shot':`Peek at the long guide for one shot, ${peeks[cur]} left`;pk.hidden=!show;pk.classList.toggle('on',peekOn);
+  $('peekn').textContent=peekOn?'On':`${peeks[cur]} left`;pk.setAttribute('aria-label',pt);pk.title=pt;
   pk.disabled=!peekOn&&peeks[cur]<=0;$('spinbtn').disabled=!canShoot();
 }
 
 /* ---------- input ---------- */
 const toTable=e=>{const r=cv.getBoundingClientRect();return inv.transformPoint(new DOMPoint(e.clientX-r.left,e.clientY-r.top))};
 const aimAt=p=>{const c=balls[0];if(Math.hypot(p.x-c.x,p.y-c.y)>2)aim=Math.atan2(p.y-c.y,p.x-c.x)};
+const angAt=p=>{const c=balls[0];return Math.atan2(p.y-c.y,p.x-c.x)};
+const wrapA=a=>a-2*Math.PI*Math.round(a/(2*Math.PI));
+/* Aiming is limited by input, not by the physics: pointing straight at the pointer gives one pixel of
+   angle per pixel of distance from the cue ball. So:
+   mouse: a press points the cue at the pointer and a drag keeps it there; hold Shift for a 10x finer drag.
+   touch: a tap points the cue at that spot; a drag anywhere turns the cue by the angle the finger sweeps
+   around the cue ball, so the finger need not sit on the target. A lifting finger's last wobble is undone.
+   Fine aim everywhere: the wheel, the mouse wheel or trackpad, and the arrow keys. */
 cv.addEventListener('pointerdown',e=>{
   if(!canShoot())return;const p=toTable(e),c=balls[0];cv.setPointerCapture(e.pointerId);
-  drag=hand&&Math.hypot(p.x-c.x,p.y-c.y)<R*3.2?'cue':'aim';if(drag==='aim')aimAt(p);
+  if(hand&&Math.hypot(p.x-c.x,p.y-c.y)<R*3.2){drag={k:'cue'};return}
+  const touch=e.pointerType==='touch';if(!touch&&!e.shiftKey)aimAt(p);
+  drag={k:'aim',touch,t0:performance.now(),sx:e.clientX,sy:e.clientY,th:angAt(p),moved:!touch,hist:[]};
 });
 cv.addEventListener('pointermove',e=>{
   if(!drag||!canShoot())return;const p=toTable(e),c=balls[0];
-  if(drag==='aim')return aimAt(p);
-  const x=Math.min(kitchen?W*.25:W-R,Math.max(R,p.x)),y=Math.min(H-R,Math.max(R,p.y));
-  if(freeAt(x,y,c)){c.x=x;c.y=y}
+  if(drag.k==='cue'){
+    const x=Math.min(kitchen?W*.25:W-R,Math.max(R,p.x)),y=Math.min(H-R,Math.max(R,p.y));
+    if(freeAt(x,y,c)){c.x=x;c.y=y}return;
+  }
+  const th=angAt(p);
+  if(!drag.moved){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<9)return;drag.moved=true;drag.th=th;return}
+  if(Math.hypot(p.x-c.x,p.y-c.y)>R*1.5)aim=wrapA(aim+wrapA(th-drag.th)*(e.shiftKey?.1:1));
+  drag.th=th;drag.hist.push([performance.now(),aim,e.clientX,e.clientY]);if(drag.hist.length>16)drag.hist.shift();
 });
-const endDrag=()=>{drag=null};
+const endDrag=e=>{
+  const d=drag;drag=null;if(!d||d.k!=='aim'||e.type!=='pointerup'||!canShoot())return;
+  if(d.touch&&!d.moved){if(performance.now()-d.t0<600)aimAt(toTable(e));return}
+  if(d.touch){const t=performance.now(),ref=d.hist.filter(s=>t-s[0]>=60).pop();
+    if(ref&&Math.hypot(e.clientX-ref[2],e.clientY-ref[3])<12)aim=ref[1]}
+};
 cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
-cv.addEventListener('wheel',e=>{if(!canShoot())return;e.preventDefault();aim+=e.deltaY*.0006},{passive:false});
 
-function setPower(p){power=p;fill.style.width=(p*100)+'%';powerEl.classList.toggle('live',p>.02);powerEl.setAttribute('aria-valuenow',Math.round(p*100));
-  $('ptxt').textContent=p>.02?`${Math.round(p*100)}%`:'Slide for power, let go to shoot'}
-let pDown=false,pStart=0;
-powerEl.addEventListener('pointerdown',e=>{if(!canShoot())return;pDown=true;pStart=e.clientX;powerEl.setPointerCapture(e.pointerId)});
-powerEl.addEventListener('pointermove',e=>{if(!pDown)return;setPower(Math.min(1,Math.max(0,(e.clientX-pStart)/(powerEl.clientWidth*.85))))});
+/* fine-aim wheel: drag along it for small turns (faster drags turn more), tap or hold an end to nudge */
+const wheel=$('wheel');let wd=null,wOff=0;
+function turnAim(d){if(!canShoot())return;aim=wrapA(aim+d);wheel.setAttribute('aria-valuenow',Math.round((aim*180/Math.PI+360)%360))}
+const roll=d=>{wOff=(wOff+d)%900;wheel.style.setProperty('--wo',wOff.toFixed(1)+'px')};
+const NUDGE=.0012;
+wheel.addEventListener('pointerdown',e=>{
+  if(!canShoot())return;e.preventDefault();wheel.setPointerCapture(e.pointerId);
+  const r=wheel.getBoundingClientRect(),v=r.height>r.width,pos=v?e.clientY:e.clientX,mid=v?r.top+r.height/2:r.left+r.width/2;
+  wd={v,start:pos,last:pos,t:performance.now(),moved:false,dir:pos<mid?-1:1,n:0,rep:0};
+  const rep=()=>{if(!wd||wd.moved)return;wd.n++;turnAim(wd.dir*(wd.n>24?NUDGE*4:NUDGE));roll(wd.dir*3);wd.rep=setTimeout(rep,45)};
+  wd.rep=setTimeout(rep,380);
+});
+wheel.addEventListener('pointermove',e=>{
+  if(!wd)return;const pos=wd.v?e.clientY:e.clientX,now=performance.now();
+  if(!wd.moved){if(Math.abs(pos-wd.start)<5)return;wd.moved=true;clearTimeout(wd.rep);wd.last=pos;wd.t=now;return}
+  const d=pos-wd.last,sp=Math.abs(d)/Math.max(4,now-wd.t),k=1+Math.min(3,Math.max(0,(sp-.35)*4));
+  turnAim(d*.0005*k*(e.shiftKey?.25:1));roll(d);wd.last=pos;wd.t=now;
+});
+const wEnd=e=>{if(!wd)return;clearTimeout(wd.rep);if(!wd.moved&&!wd.n&&e.type==='pointerup'){turnAim(wd.dir*NUDGE);roll(wd.dir*3)}wd=null};
+wheel.addEventListener('pointerup',wEnd);wheel.addEventListener('pointercancel',wEnd);
+const arrowAim=e=>{const k={ArrowUp:-1,ArrowLeft:-1,ArrowDown:1,ArrowRight:1}[e.key];if(!k||!canShoot())return false;
+  e.preventDefault();turnAim(k*(e.shiftKey?NUDGE*5:NUDGE));roll(k*3);return true};
+wheel.addEventListener('keydown',arrowAim);
+const wheelAim=e=>{if(!canShoot())return;e.preventDefault();let d=e.deltaY||e.deltaX;if(e.deltaMode===1)d*=33;else if(e.deltaMode===2)d*=300;
+  d=Math.max(-120,Math.min(120,d));turnAim(d*NUDGE/100*(e.shiftKey?5:1));roll(d*.08)};
+cv.addEventListener('wheel',wheelAim,{passive:false});wheel.addEventListener('wheel',wheelAim,{passive:false});
+
+const powV=()=>powerEl.clientHeight>powerEl.clientWidth;
+function setPower(p){power=p;powerEl.style.setProperty('--p',p);powerEl.classList.toggle('live',p>.02);powerEl.setAttribute('aria-valuenow',Math.round(p*100));
+  $('ptxt').textContent=p>.02?`${Math.round(p*100)}%`:powV()?'Pull down, let go to shoot':'Slide for power, let go to shoot'}
+let pDown=false,pStart=0,pV=false;
+powerEl.addEventListener('pointerdown',e=>{if(!canShoot())return;pDown=true;pV=powV();pStart=pV?e.clientY:e.clientX;powerEl.setPointerCapture(e.pointerId)});
+powerEl.addEventListener('pointermove',e=>{if(!pDown)return;const tr=pV?Math.min(powerEl.clientHeight*.75,300):powerEl.clientWidth*.85;
+  setPower(Math.min(1,Math.max(0,((pV?e.clientY:e.clientX)-pStart)/tr)))});
 powerEl.addEventListener('pointerup',()=>{if(!pDown)return;pDown=false;const p=power;setPower(0);if(p>.03&&canShoot())shoot(p)});
 powerEl.addEventListener('pointercancel',()=>{pDown=false;setPower(0)});
 powerEl.addEventListener('keydown',e=>{
@@ -859,14 +955,6 @@ powerEl.addEventListener('keydown',e=>{
   else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){setPower(Math.max(0,power-.05));e.preventDefault()}
   else if((e.key==='Enter'||e.key===' ')&&power>.03){const p=power;setPower(0);shoot(p);e.preventDefault()}
 });
-for(const [id,dir] of [['nl',-1],['nr',1]]){
-  const b=$(id);let iv=null,n=0;const stop=()=>{clearInterval(iv);iv=null};
-  b.addEventListener('pointerdown',e=>{if(!canShoot())return;e.preventDefault();n=0;aim+=dir*.002;
-    iv=setInterval(()=>{n++;aim+=dir*(n>15?.008:.002)},45)});
-  b.addEventListener('pointerup',stop);b.addEventListener('pointerleave',stop);b.addEventListener('pointercancel',stop);
-  b.addEventListener('click',e=>{if(e.detail===0&&canShoot())aim+=dir*.004});
-}
-
 /* spin picker */
 const spball=$('spball'),spinpick=$('spinpick');
 function spinText(){
@@ -899,7 +987,7 @@ $('peek').addEventListener('click',()=>{if(!canShoot()||peekOn||peeks[cur]<=0)re
 const OPTS=[
   {k:'len',t:'Guide length after contact',o:['Short','Medium','Long','Full']},
   {k:'bounce',t:'Bounces shown',o:['0','1','2','3'],h:'How many cushions or balls the cue ball and the ball it hits keep showing past.'},
-  {k:'ext',t:'Long guide',o:['Always','5 a game','3 a game','Never'],h:'With a limit, tap Peek on the table to use the long guide for one shot. Otherwise you see the short guide.'},
+  {k:'ext',t:'Long guide',o:['Always','5 a game','3 a game','Never'],h:'With a limit, tap the eye button by the power bar to use the long guide for one shot. Otherwise you see the short guide.'},
   {k:'cpu',t:'Computer skill',o:['Easy','Medium','Hard']},
   {k:'sound',t:'Sound',o:['Off','On']}];
 const setbody=$('setbody');
@@ -913,7 +1001,8 @@ const openSet=()=>{showSet();$('sets').hidden=false;$('setdone').focus()};
 const closeSet=()=>{$('sets').hidden=true;$('setbtn').focus()};
 $('setbtn').addEventListener('click',openSet);$('setdone').addEventListener('click',closeSet);
 $('sets').addEventListener('click',e=>{if(e.target.id==='sets')closeSet()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('avm').hidden)closeAv();else if(!$('onm').hidden)closeOn();else if(!$('sets').hidden)closeSet();else closeSpin()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('avm').hidden)closeAv();else if(!$('onm').hidden)closeOn();else if(!$('mnm').hidden)closeMenu();else if(!$('sets').hidden)closeSet();else closeSpin()}
+  else if((e.target===document.body||e.target===cv)&&$('avm').hidden&&$('onm').hidden&&$('sets').hidden&&$('mnm').hidden)arrowAim(e)});
 
 /* ---------- sound ---------- */
 let ac=null,noise=null,lastS=0;
@@ -1710,8 +1799,8 @@ function newGame(){
   names=mode==='cpu'?['You','Computer']:[avName(0),avName(1)];
   stopShow();moodT.forEach(clearTimeout);moods=['idle','idle'];
   $('over').hidden=true;closeSpin();setPower(0);showSpin();panels();
-  say(mode==='two'?`${names[0]} breaks. Tap a player card to change your avatar, then aim and slide the power bar.`
-    :`${turnText(0)} to break. Aim on the table, tap the white ball for spin, then slide the power bar.`);
+  say(mode==='two'?`${names[0]} breaks. Tap a card to change avatars. Drag the table to aim, roll the wheel to fine-tune.`
+    :`${turnText(0)} to break. Drag the table to aim, roll the wheel to fine-tune, then pull the power bar.`);
 }
 for(const b of $('modes').children)b.addEventListener('click',()=>{
   const m=b.dataset.m;
@@ -1720,10 +1809,41 @@ for(const b of $('modes').children)b.addEventListener('click',()=>{
 });
 $('new').addEventListener('click',()=>{if(mode==='online')openOn();else newGame()});
 $('again').addEventListener('click',()=>{if(mode==='online'){if(gr)newOnlineGame();else leaveGame()}else newGame()});
-$('tick').style.left=lastPow*100+'%';
+powerEl.style.setProperty('--lp',lastPow);
+/* layout check: put power and the fine-aim wheel beside the table whenever that leaves the table bigger
+   than stacking them underneath (short phones, tablets in portrait, short laptop screens) */
+const appEl=document.querySelector('.app');
+function chooseLayout(){
+  const short=innerWidth>innerHeight&&innerHeight<=560,row=$('ctlrow');
+  if(appEl.classList.contains('ls')!==short){
+    appEl.classList.toggle('ls',short);
+    if(short)$('mnbody').appendChild(row);else{closeMenu();$('mnbtn').after(row)}
+  }
+  const cs=getComputedStyle(appEl),n=v=>parseFloat(v)||0,gap=n(cs.rowGap)||8;
+  const w=appEl.clientWidth-n(cs.paddingLeft)-n(cs.paddingRight),h=appEl.clientHeight-n(cs.paddingTop)-n(cs.paddingBottom);
+  let sl=true,lw=false;
+  if(short){
+    /* message above the table, or (when the side columns can be wide) inside the right column */
+    const w2=w-12,tA=Math.min(w2-152,(h-50)*1132/632),tB=Math.min(w2-260,h*1132/632);lw=tB>tA*1.03;
+    appEl.style.setProperty('--sw',Math.round(lw?Math.max(130,(w2-tB)/2):Math.min(130,Math.max(76,(w2-tA)/2)))+'px');
+  }else{
+    const th=document.querySelector('.top').offsetHeight,rh=row.offsetHeight||44;
+    const fit=(a,b)=>a>0&&b>0?Math.max(Math.min(a/1132,b/632),Math.min(a/632,b/1132)):0;
+    const fS=fit(appEl.clientWidth-12-2*(44+5),h-th-rh-2*gap),fB=fit(w,h-th-rh-56-3*gap);
+    sl=h>w?fS*1.06>=fB:fS>fB*1.04; /* on a tall screen the thumb columns win unless stacking is clearly bigger */
+  }
+  appEl.classList.toggle('lw',lw);
+  if(appEl.classList.contains('sl')!==sl){appEl.classList.toggle('sl',sl);setPower(power)}
+  fitMsg();
+}
+function openMenu(){$('mnm').hidden=false;$('mndone').focus()}
+function closeMenu(){if(!$('mnm').hidden){const f=$('mnm').contains(document.activeElement);$('mnm').hidden=true;if(f&&appEl.classList.contains('ls'))$('mnbtn').focus()}}
+$('mnbtn').addEventListener('click',openMenu);$('mndone').addEventListener('click',closeMenu);
+$('mnm').addEventListener('click',e=>{if(e.target.id==='mnm'||e.target.closest('#mnbody button'))closeMenu()});
+chooseLayout();addEventListener('resize',chooseLayout);
 makeGlyphs();newGame();
 new ResizeObserver(resize).observe(tw);
-if(document.fonts)document.fonts.ready.then(makeGlyphs);
+if(document.fonts)document.fonts.ready.then(()=>{makeGlyphs();chooseLayout()});
 resize();requestAnimationFrame(frame);
 }
 </script>
