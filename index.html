@@ -170,6 +170,7 @@ button:disabled{opacity:.5;cursor:default}
 .card h2{font:400 24px/1.1 "Archivo Black",sans-serif;margin:0}
 .opt{display:grid;gap:6px}.ol{font-weight:800;font-size:14px}.oh{margin:0;font-size:13px;color:var(--muted)}
 .seg.sm{min-width:0}.seg.sm button{min-height:42px;font-size:13px;padding:0 4px}
+@media(max-width:360px){.seg.sm button{font-size:12px;padding:0 1px;letter-spacing:-.01em}}@media(max-width:330px){.seg.sm button{font-size:11.5px;padding:0;letter-spacing:-.02em}}
 @media(max-width:700px){
   .top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"p0 p1" "mid mid";gap:6px 8px}
   h1{display:none}
@@ -279,7 +280,25 @@ button:disabled{opacity:.5;cursor:default}
 .lv[aria-pressed=true]{border-color:var(--chalk);box-shadow:0 0 0 3px color-mix(in srgb,var(--chalk) 25%,transparent)}
 @media(max-width:440px){.lvgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .opt[hidden]{display:none}
-#gm #gmstart{position:sticky;bottom:-20px;box-shadow:0 -14px 14px var(--card)}
+#coin{z-index:30;background:rgba(10,8,6,.55)}#coin .cbox{display:grid;justify-items:center;gap:12px;color:#fff;text-align:center}
+#coin .coinw{perspective:700px;width:150px;height:150px}#coin .coinc{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+#coin .cf{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;padding:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;font:400 17px/1.15 "Archivo Black",sans-serif;color:#4a3300;overflow-wrap:anywhere;
+  background:radial-gradient(circle at 34% 28%,#fff6c8,#f2c14e 46%,#a87406);box-shadow:inset 0 0 0 7px rgba(120,80,0,.35),inset 0 0 0 11px rgba(255,240,190,.35),0 12px 30px rgba(0,0,0,.45)}
+#coin .cb{transform:rotateY(180deg);background:radial-gradient(circle at 34% 28%,#f4f4f4,#c9ccd2 46%,#7d828c);color:#2b2f36;box-shadow:inset 0 0 0 7px rgba(60,64,72,.35),inset 0 0 0 11px rgba(255,255,255,.35),0 12px 30px rgba(0,0,0,.45)}
+#coin h2{font:400 26px/1.1 "Archivo Black",sans-serif;margin:0;min-height:30px;text-shadow:0 2px 8px rgba(0,0,0,.5)}#coin p{margin:0;font-size:14px;opacity:.85;min-height:20px}
+@media (max-height:440px){#coin .coinw{width:104px;height:104px}#coin .cf{font-size:13px;padding:12px}#coin h2{font-size:21px}}
+#gm .card{padding-bottom:0}
+.gmfoot{position:sticky;bottom:0;z-index:2;display:grid;gap:12px;margin:0 -20px;padding:12px 20px 18px;background:var(--card);border-top:1.5px solid var(--line)}
+.onstart{display:grid;gap:12px}
+#gm .card{scroll-padding:76px 0 150px}
+@media(max-height:440px){
+  .onstart{grid-template-columns:minmax(0,1fr) 150px}.onstart .ol{display:none}#onm .card{width:min(100%,660px);gap:10px;padding-bottom:14px}#onm .avhead{padding:10px 20px 6px}#onm .onbody{gap:10px}
+  #gm .card{scroll-padding:64px 0 84px}
+  #gm .card{width:min(100%,660px);gap:10px}#gm .avhead{padding:10px 20px 8px}
+  .gmfoot{grid-template-columns:minmax(0,1fr) 150px;align-items:end;padding:8px 20px 12px}.gmfoot.solo{grid-template-columns:1fr}.gmfoot .ol{display:none}
+  .gmgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.gmc{grid-template-columns:1fr;justify-items:center;text-align:center;min-height:0;padding:10px 6px}.gmc svg{grid-row:auto;width:32px;height:32px}.gmc b{font-size:14px}.gmc span{display:none}
+  #gm .pmgrid{grid-template-columns:repeat(5,minmax(0,1fr))}#gm .pmc{min-height:0;padding:7px 4px;align-content:start}#gm .pmc i{width:24px;height:24px}#gm .lvgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
 .pmgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pmc{display:grid;justify-items:center;align-content:center;gap:3px;padding:9px 6px;min-height:76px;border-radius:14px;font-weight:600;text-align:center}
 .pmc i{width:30px;height:30px;border-radius:50%;display:block;font-style:normal;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
@@ -313,7 +332,7 @@ button:disabled{opacity:.5;cursor:default}
       <div class="shoot">
         <button class="spinbtn" id="spinbtn" aria-label="Cue ball spin" aria-expanded="false"><i id="spindot"></i></button>
         <button id="peek" class="peek" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 5C6.6 5 2.7 9.1 1.4 12c1.3 2.9 5.2 7 10.6 7s9.3-4.1 10.6-7C21.3 9.1 17.4 5 12 5zm0 11.6a4.6 4.6 0 1 1 0-9.2 4.6 4.6 0 0 1 0 9.2zm0-2.4a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z"/></svg><b id="peekn"></b></button>
-        <div class="wheel" id="wheel" role="slider" tabindex="0" aria-label="Fine aim. Drag along the wheel, tap or hold an end, or use the arrow keys." title="Fine aim: drag along the wheel, or tap an end" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"><i class="wg"></i><i class="wa" aria-hidden="true">‹</i><i class="wb" aria-hidden="true">›</i></div>
+        <div class="wheel" id="wheel" role="slider" tabindex="0" aria-label="Fine aim. Drag along the wheel, tap an end for one small step, or use the arrow keys." title="Fine aim: drag along the wheel, or tap an end" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"><i class="wg"></i><i class="wa" aria-hidden="true">‹</i><i class="wb" aria-hidden="true">›</i></div>
         <div class="power" id="power" role="slider" tabindex="0" aria-label="Shot power" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <div class="fill" id="fill"></div><i class="stick" aria-hidden="true"></i><i class="tick" id="tick"></i><span id="ptxt">Slide for power, let go to shoot</span>
         </div>
@@ -353,10 +372,11 @@ button:disabled{opacity:.5;cursor:default}
     <div class="gmgrid" id="gmgrid" role="group" aria-label="Game"></div>
     <div class="opt" id="pmopt" hidden><div class="ol">Table</div><div class="pmgrid" id="pmgrid" role="group" aria-label="Party table"></div><p class="pmhelp" id="pmhelp"></p></div>
     <div class="opt" id="lvopt" hidden><div class="ol">Level</div><div class="lvgrid" id="lvgrid"></div></div>
-    <div class="opt" id="mtopt"><div class="ol" id="ol-match">Match</div><div class="seg sm" id="matchseg" role="group" aria-labelledby="ol-match"><button data-v="1">One game</button><button data-v="3">Best of 3</button><button data-v="5">Best of 5</button><button data-v="7">Best of 7</button></div></div>
-    <button id="gmstart" class="pri">Start</button>
+    <div class="gmfoot" id="gmfoot"><div class="opt" id="mtopt"><div class="ol" id="ol-match">Match</div><div class="seg sm" id="matchseg" role="group" aria-labelledby="ol-match"><button data-v="1">One game</button><button data-v="3">Best of 3</button><button data-v="5">Best of 5</button><button data-v="7">Best of 7</button></div></div>
+    <button id="gmstart" class="pri">Start</button></div>
   </div>
 </div>
+<div id="coin" class="modal" hidden><div class="cbox" role="dialog" aria-modal="true" aria-labelledby="cft"><div class="coinw"><div class="coinc" id="coinc"><div class="cf" id="cf0"></div><div class="cf cb" id="cf1"></div></div></div><h2 id="cft" aria-live="polite"></h2><p id="cfd"></p></div></div>
 <div id="rwheel" class="modal" hidden><div class="wbox" role="dialog" aria-modal="true" aria-labelledby="wht"><canvas id="whcv" width="640" height="640" aria-hidden="true"></canvas><h2 id="wht" aria-live="polite"></h2><p id="whd"></p></div></div>
 <div id="stm" class="modal" hidden>
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="stt2">
@@ -400,7 +420,13 @@ button:disabled{opacity:.5;cursor:default}
 {
 /* ---------- constants: table is 1000 x 500 units (1 unit = 2.54 mm), time in seconds ---------- */
 const W=1000,H=500,R=11.25,D2=4*R*R,DT=1/960,STEPS=16;
-const G=3862,SL=.2*G,RL=.016*G,SPD=2.5*.044*G,EB=.94,MUB=.045,MUC=.14,MAXV=3800;
+/* calibrated to measured values (Alciatore, Colorado State technical proofs): sliding friction 0.2, rolling
+   resistance 0.01, sidespin decay about 10 rad/s^2, cushion restitution about 0.7 at medium speed, and a ball
+   that rolls into a cushion comes off nearly stunned. Party tables keep the slower cloth they were tuned on (RLP). */
+const G=3862,SL=.2*G,RL=.010*G,RLP=.016*G,SPD=10*R,EB=.94,MUC=.14,MAXV=3800;
+/* ball-ball friction from measured data (mu = 0.01 + 0.108 e^(-1.088 v), v the slip speed in m/s; 1 m/s = 393.7 units):
+   slow cuts throw the object ball more than firm ones, and a rolling or drawing cue ball throws less than a stun */
+const MUB0=.01,MUB1=.108,MUBV=393.7/1.088;
 /* party table twists; all neutral for normal games */
 const PX={};
 function resetPX(){Object.assign(PX,{on:0,rl:RL,sl:SL,bounce:0,spin:1,curve:0,tilt:[0,0],tiltOn:0,gyro:0,bump:[],portal:[],hole:null,lucky:-1,simk:1})}
@@ -418,7 +444,7 @@ const pause=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* ---------- settings ---------- */
 const LENS=[70,200,450,Infinity],EXTN=[Infinity,5,3,0],NOISE=[.022,.009,.003];
-const set={len:1,bounce:1,ext:0,cpu:1,sound:1,call:0,loupe:1,replay:2,game:'8',match:1,lv:0,pm:'surprise'};
+const set={len:1,bounce:1,ext:0,cpu:1,sound:1,call:0,loupe:1,replay:2,game:'8',match:1,lv:0,pm:'surprise',brk:0};
 try{Object.assign(set,JSON.parse(localStorage.getItem('pool8-set')||'{}'))}catch(e){}
 const saveSet=()=>{try{localStorage.setItem('pool8-set',JSON.stringify(set))}catch(e){}};
 
@@ -430,12 +456,12 @@ for(const [k,cx,cy,sx,sy] of [['tl',0,0,1,1],['tr',W,0,-1,1],['bl',0,H,1,-1],['b
   const A=[cx+sx*CM,cy],At=[A[0]-sx*12.6,cy-sy*9.86],B=[cx,cy+sy*CM],Bt=[cx-sx*9.86,B[1]-sy*12.6];
   seg(A,At);seg(B,Bt);J[k]={A,At,B,Bt};
   pockets.push({x:cx-sx*11,y:cy-sy*11,r:26,ax:cx+sx*3,ay:cy+sy*3,dx:-sx*.7071,dy:-sy*.7071,
-    test:b=>sx*(b.x-cx)+sy*(b.y-cy)<10});
+    test:b=>sx*(b.x-cx)+sy*(b.y-cy)<10,fall:b=>sx*(b.x-cx)+sy*(b.y-cy)<18});
 }
 for(const [k,y,s] of [['t',0,1],['b',H,-1]]){
   const P1=[W/2-SM,y],P1t=[W/2-SM+3.15,y-s*12.6],P2=[W/2+SM,y],P2t=[W/2+SM-3.15,y-s*12.6];
   seg(P1,P1t);seg(P2,P2t);J[k]={P1,P1t,P2,P2t};
-  pockets.push({x:W/2,y:y-s*16,r:21,side:true,ax:W/2,ay:y-s*3,test:b=>s*(b.y-y)<-7});
+  pockets.push({x:W/2,y:y-s*16,r:21,side:true,ax:W/2,ay:y-s*3,test:b=>s*(b.y-y)<-7,fall:b=>s*(b.y-y)<-1.5&&Math.abs(b.x-W/2)<SM});
 }
 seg([CM,0],[W/2-SM,0]);seg([W/2+SM,0],[W-CM,0]);seg([CM,H],[W/2-SM,H]);seg([W/2+SM,H],[W-CM,H]);
 seg([0,CM],[0,H-CM]);seg([W,CM],[W,H-CM]);
@@ -458,7 +484,7 @@ const freeAt=(x,y,self)=>padOk(x,y)&&balls.every(b=>!b.on||b===self||(b.x-x)**2+
 const isYou=p=>mode==='cpu'?p===0:mode==='online'&&p===seat;
 const isHuman=p=>mode==='cpu'?p===0:mode==='online'?p===seat:true;
 const turnText=p=>isYou(p)?'Your turn':`${names[p]}'s turn`;
-const canShoot=()=>!moving&&!over&&!cpuBusy&&isHuman(cur)&&!replay&&performance.now()>cineUntil;
+const canShoot=()=>!moving&&!over&&!cpuBusy&&!tossing&&isHuman(cur)&&!replay&&performance.now()>cineUntil;
 const anyMoving=bs=>bs.some(b=>b.on&&(b.vx||b.vy||b.sx||b.sy));
 
 /* orientation of each ball: 3x3 matrix (columns e1 e2 e3), rotated by its spin */
@@ -549,7 +575,8 @@ function micro(bs,ev){
         const f=KS*(2*R-d)+KD*vr;if(f<=0)continue;
         const jn=f*HM;a.vx-=jn*nx;a.vy-=jn*ny;b.vx+=jn*nx;b.vy+=jn*ny;
         const tx=-ny,ty=nx,rel=(a.vx-b.vx)*tx+(a.vy-b.vy)*ty+a.wz+b.wz;
-        if(rel){const jt=Math.min(MUB*jn,Math.abs(rel)/7)*(rel>0?-1:1);
+        if(rel){const rz=(a.sx+b.sx)*nx+(a.sy+b.sy)*ny,vs=Math.hypot(rel,rz),mu=MUB0+MUB1*Math.exp(-vs/MUBV),
+          jt=Math.min(mu*jn*Math.abs(rel)/vs,Math.abs(rel)/7)*(rel>0?-1:1);
           a.vx+=jt*tx;a.vy+=jt*ty;b.vx-=jt*tx;b.vy-=jt*ty;a.wz+=2.5*jt;b.wz+=2.5*jt}
       }
     }
@@ -560,11 +587,11 @@ function wall(a,s,ev){
   const qx=s[0]+ex*t,qy=s[1]+ey*t,dx=a.x-qx,dy=a.y-qy,d2=dx*dx+dy*dy;if(d2>=R*R||d2===0)return;
   const d=Math.sqrt(d2),nx=dx/d,ny=dy/d;a.x=qx+nx*R;a.y=qy+ny*R;
   const vn=a.vx*nx+a.vy*ny;if(vn>=0)return;
-  const e=PX.bounce?.97:Math.max(.66,.86+vn/9000),tx=-ny,ty=nx,slip=a.vx*tx+a.vy*ty-a.wz;let vt=a.vx*tx+a.vy*ty;
+  const e=PX.bounce?.97:Math.max(.6,.78+vn/9000),tx=-ny,ty=nx,slip=a.vx*tx+a.vy*ty-a.wz;let vt=a.vx*tx+a.vy*ty;
   if(slip){const j=Math.min(MUC*(1+e)*-vn,Math.abs(slip)/3.5)*(slip>0?-1:1);vt+=j;a.wz-=2.5*j}
   a.vx=-e*vn*nx+vt*tx;a.vy=-e*vn*ny+vt*ty;
-  const sn=-.4*(a.sx*nx+a.sy*ny),st=a.sx*tx+a.sy*ty;a.sx=sn*nx+st*tx;a.sy=sn*ny+st*ty;
-  ev('rail',a,s,-vn);
+  const sn=-.15*(a.sx*nx+a.sy*ny),st=a.sx*tx+a.sy*ty;a.sx=sn*nx+st*tx;a.sy=sn*ny+st*ty;
+  if(vn<-5)ev('rail',a,s,-vn);
 }
 /* bumpers kick balls away; the black hole pulls moving balls in; portals swap a ball to the twin portal */
 function gadgets(bs,a,ev){
@@ -579,7 +606,16 @@ function gadgets(bs,a,ev){
     if(a.pt===i){if(d2>(q.r+R)**2)a.pt=-1;continue}
     if(d2<q.trig*q.trig&&bs.every(b=>b===a||!b.on||(b.x-o.x)**2+(b.y-o.y)**2>(2*R+1)**2)){a.x=o.x;a.y=o.y;a.pt=1-i;ev('warp',a,o,Math.hypot(a.vx,a.vy));break}}}
 }
-function pot(a,p,ev){ev('pot',a,p,0);a.on=false;a.vx=a.vy=a.sx=a.sy=a.wz=0}
+function pot(a,p,ev){ev('pot',a,p,0);a.on=false;a.vx=a.vy=a.sx=a.sy=a.wz=0;a.z=a.fz=0;a.fp=null}
+/* past the throat line a ball is in for sure (test). Between the lip of the hole and that line it starts to
+   tip in, and drops once it has sunk ZPOT: a slow ball that catches a jaw falls in, a firm one rattles across and back out */
+const ZPOT=.4*R;
+function overHole(a,ev){
+  let fp=null;
+  for(const p of pockets){if(p.test(a)){pot(a,p,ev);return}if(!fp&&p.fall&&p.fall(a))fp=p}
+  if(fp&&a.vx*a.vx+a.vy*a.vy<250*250){a.fz=(a.fz||0)+G*DT;a.z=(a.z||0)+a.fz*DT;a.fp=fp;if(a.z>=ZPOT)pot(a,fp,ev)}
+  else if(a.fz){a.z=a.fz=0;a.fp=null}
+}
 function step(bs,ev){
   let hit=false;
   for(const b of bs)if(b.on&&(b.vx||b.vy)){b.px=b.x;b.py=b.y;b.x+=b.vx*DT;b.y+=b.vy*DT;b.mv=true}else b.mv=false;
@@ -593,13 +629,13 @@ function step(bs,ev){
   for(const a of bs){
     if(!a.on||!(a.vx||a.vy))continue;
     for(const s of segs)wall(a,s,ev);
-    for(const p of pockets)if(p.test(a)){pot(a,p,ev);break}
+    overHole(a,ev);
     if(a.on&&PX.on)gadgets(bs,a,ev);
     if(a.on&&(a.x<-70||a.x>W+70||a.y<-70||a.y>H+70)){
       let best=pockets[0],bd=1e9;for(const p of pockets){const d=(p.x-a.x)**2+(p.y-a.y)**2;if(d<bd){bd=d;best=p}}pot(a,best,ev);
     }
   }
-  for(const b of bs)if(b.on)fric(b);
+  for(const b of bs)if(b.on){fric(b);if(b.fz&&!(b.vx||b.vy))pot(b,b.fp,ev)}
 }
 const clone=()=>balls.map(b=>({n:b.n,i:b.i,x:b.x,y:b.y,vx:0,vy:0,sx:0,sy:0,wz:0,on:b.on,pt:b.pt}));
 function spinBalls(dt){
@@ -681,10 +717,11 @@ function endShot(){
   }else if(keep)pre+=isYou(pl)?'Nice, shoot again.':`${names[pl]} shoots again.`;
   else{cur=op;pre+=`${turnText(op)}.`}
   if(needCall()&&isHuman(cur))pre+=' Tap a pocket to call the 8.';
+  if(mode==='online'&&gr&&gr.lost)pre+=' Lost the connection. Reconnecting…';
   say(pre);panels();
   if(mode!=='cpu'){if(r.foul)setMood(pl,'sad',2600);else if(keep)setMood(pl,'happy',2200)}
   if(cap&&set.replay===2)startReplay(lastRec);
-  if(mode==='cpu'&&cur===1)setTimeout(cpuMove,700);
+  if(mode==='cpu'&&cur===1)cpuLater(700);
 }
 /* 8-ball: solids or stripes, then the 8 (optionally into a called pocket) */
 function rules8(pl,op,brk){
@@ -736,6 +773,7 @@ function finish(w,text,fromState){
   $('op').textContent=text+(mt?` ${done?'Final':`Best of ${match.n}`}: ${mt}.`:'');
   $('owav').innerHTML=cpu?(lost?'':TROPHY):avatarSVG(seatAv(w),'happy');
   $('again').textContent=match.n>1&&!done?'Next game':online()?'Rematch':'Play again';$('again2').hidden=true;
+  if(party&&!(set.game==='party'&&set.pm==='surprise'&&!online()&&!(match.n>1&&!done))){$('again2').hidden=false;$('again2').textContent='Spin a new table'}
   say(text);
   const show=()=>{if(tok!==gameId||!over||winner!==w)return;$('over').hidden=false;$('again').focus({preventScroll:true});if(lost){stopShow();sadTrombone()}else celebrate()};
   if(!fromState&&lastRec&&lastRec.sn===shotNo&&lastRec.win&&set.replay>0)startReplay(lastRec,{then:show});else show();
@@ -749,7 +787,7 @@ function panels(){
   if(game==='trick')return trickPanels();
   const two=mode!=='cpu',on=online();
   for(const p of [0,1]){
-    const el=$('p'+p),g=groups[p],edit=mode==='two'||on&&p===seat;el.classList.toggle('on',cur===p&&!over);el.classList.toggle('hasav',two);el.style.cursor=edit?'':'default';
+    const el=$('p'+p),g=groups[p],edit=mode==='two'||on&&p===seat;el.classList.toggle('on',cur===p&&!over&&!tossing);el.classList.toggle('hasav',two);el.style.cursor=edit?'':'default';
     let nums=g?(g==='solid'?[1,2,3,4,5,6,7]:[9,10,11,12,13,14,15]):[],done=g&&!left(g),gt=g?(done?'On the 8':g==='solid'?'Solids':'Stripes'):'Open table';
     if(game==='9'){done=false;const on9=cur===p&&!over;nums=on9?[1,2,3,4,5,6,7,8,9].filter(n=>ball(n)&&ball(n).on):[];gt=on9?`On the ${lowest(balls)}`:'9-Ball'}
     const need=Math.ceil(match.n/2),tal=match.n>1?` <span class="tal" aria-label="${match.w[p]} of ${need} games won">${'●'.repeat(Math.min(need,match.w[p]))}${'○'.repeat(Math.max(0,need-match.w[p]))}</span>`:'';
@@ -838,9 +876,10 @@ async function cpuPlan(tok){
   }
   return best;
 }
+const cpuLater=ms=>{const g=gameId;setTimeout(()=>{if(g===gameId)cpuMove()},ms)};
 async function cpuMove(){
-  if(over||cur!==1||mode!=='cpu'||moving)return;
-  if(replay||performance.now()<cineUntil){setTimeout(cpuMove,400);return}
+  if(over||cur!==1||mode!=='cpu'||moving||tossing||cpuBusy)return;
+  if(replay||performance.now()<cineUntil){cpuLater(400);return}
   cpuBusy=true;const tok=gameId,c=balls[0];
   say('Computer is thinking…');await pause(350);if(tok!==gameId)return;
   let plan;
@@ -1231,32 +1270,80 @@ function drawCall(now){
   ctx.fillStyle='#121212';ctx.strokeStyle='#ffd166';ctx.lineWidth=2*px;ctx.beginPath();ctx.arc(0,0,10,0,7);ctx.fill();ctx.stroke();
   ctx.fillStyle='#fff';ctx.font='800 12px "DM Sans",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('8',0,1);ctx.restore();
 }
-/* aim magnifier: a close-up of where the cue ball meets the first ball, in the corner away from the action */
-let loupeT=-1e9,lpos=null,lfing=null;
+/* aim view: a small window for fine-tuning, either down the cue (drawPov) or a close-up of the contact.
+   It sits against a rail between two pockets, so it never covers a pocket. Of those six spots it takes the one that hides
+   the least of the shot, and it is slow to move: a better spot must stay clearly better for LWAIT ms, and at least
+   LGAP ms pass between two moves, so it does not jump about while you aim. */
+const LWAIT=300,LGAP=900,LSPOT=[[.25,0,0,-1],[.75,0,0,-1],[.25,1,0,1],[.75,1,0,1],[0,.5,-1,0],[1,.5,1,0]];
+let loupeT=-1e9,lpos=null,lfing=null,lsw=-1e9,lbad=0,lold=null,lseen=-1e9,lkey='',lcost=null,lcostG=null,lcon=null,ldist=0;
+const onScr=(x,y)=>[M.a*x+M.c*y+M.e,M.b*x+M.d*y+M.f];
+/* the widest window that fits between two pockets */
+const spotMax=()=>(H-2*Math.max(...pockets.filter(p=>!p.hole).map(p=>p.r+8)))*scale-8;
+function loupeCosts(g,rc){
+  const C=rc.map(()=>0),put=(x,y,w,pad)=>{const [X,Y]=onScr(x,y);rc.forEach((q,i)=>{if(X>q.x-pad&&X<q.x+q.w+pad&&Y>q.y-pad&&Y<q.y+q.h+pad)C[i]+=w})};
+  const run=(p,k0,k1,w)=>{let l=0;for(let k=k0+1;k<=k1;k++){const d=Math.hypot(p[k][0]-p[k-1][0],p[k][1]-p[k-1][1]);if(d>60)continue;l+=d;if(l>12||k===k1){put(p[k][0],p[k][1],w*l,4);l=0}}};
+  const {ct,obs}=g,e0=ct.evs[0],k0=e0?e0.k:ct.pts.length-1,gp=ct.pts[k0],o=e0&&e0.t==='ball'?obs.find(x=>x.from===0):null;
+  for(const p of pockets)if(!p.hole)put(p.x,p.y,3000,p.r*scale);
+  for(const b of balls)if(b.on)put(b.x,b.y,b.n?20:250,R*scale);
+  put(gp[0],gp[1],900,2*R*scale+4);
+  /* party tables: portals, bumpers and the black hole, most of all one the cue ball runs to */
+  const near=q=>ct.pts.some(p=>(p[0]-q.x)**2+(p[1]-q.y)**2<(q.r+2*R)**2);
+  for(const q of PX.portal)put(q.x,q.y,near(q)?1200:250,q.r*scale);
+  for(const q of PX.bump)put(q.x,q.y,near(q)?700:150,q.r*scale);
+  if(PX.hole)put(PX.hole.x,PX.hole.y,500,34*scale);
+  run(ct.pts,0,k0,.6);run(ct.pts,k0,ct.pts.length-1,.3);
+  for(const x of obs)run(x.pts,0,x.pts.length-1,x===o?1:.3);
+  if(o){ /* the lines from the ball to the pockets it could still be cut into */
+    const q=o.pts[0],l=Math.hypot(q[0]-gp[0],q[1]-gp[1])||1,ux=(q[0]-gp[0])/l,uy=(q[1]-gp[1])/l;
+    for(const p of pockets){if(p.hole)continue;const vx=p.x-q[0],vy=p.y-q[1],d=Math.hypot(vx,vy)||1,cs=(vx*ux+vy*uy)/d;
+      if(cs>.3)for(let t=12;t<d;t+=12)put(q[0]+vx*t/d,q[1]+vy*t/d,3.6*cs**4,4)}
+  }
+  return C;
+}
+/* where to draw the window now, and how solid: a move fades out in the old spot and in at the new one */
+function loupeSpot(now,g,w,h){
+  const m=6,key=[w,h,cw,ch,port].join(),rc=LSPOT.map(([fx,fy,nx,ny])=>{
+    const c=onScr(fx*W,fy*H),e=onScr(fx*W+nx*1e4,fy*H+ny*1e4),X=nx||ny?(Math.abs(e[0]-c[0])>1?e[0]:c[0]):c[0],Y=Math.abs(e[1]-c[1])>1?e[1]:c[1];
+    return {x:Math.max(m,Math.min(cw-w-m,X-w/2)),y:Math.max(m,Math.min(ch-h-m,Y-h/2)),w,h}});
+  if(key!==lkey||g!==lcostG){lcost=loupeCosts(g,rc);lcostG=g}
+  if(key!==lkey){lkey=key;lpos=null}
+  const cost=i=>{let c=lcost[i];if(lfing){const q=rc[i],f=(dy,pad,v)=>{if(lfing.x>q.x-pad&&lfing.x<q.x+w+pad&&lfing.y+dy>q.y-pad&&lfing.y+dy<q.y+h+pad)c+=v};f(0,26,500);f(45,10,120);f(90,10,120)}return c};
+  const cs=rc.map((_,i)=>cost(i)),best=cs.reduce((a,v,i)=>v<cs[a]?i:a,0),shot=gameId+'|'+shotNo;
+  const hid=now-lseen>250;lseen=now;
+  if(!lpos||lpos.shot!==shot){lpos={i:best,shot};lbad=0;lold=null}
+  else if(cs[best]+80+.2*cs[lpos.i]<cs[lpos.i]){
+    if(!lbad)lbad=now;
+    if(hid||now-lbad>LWAIT&&now-lsw>LGAP){lold=hid?null:lpos.i;lpos={i:best,shot};lsw=now;lbad=0}
+  }else lbad=0;
+  const t=now-lsw;
+  if(lold!=null){if(t<90)return {...rc[lold],al:1-t/90};if(t<210)return {...rc[lpos.i],al:(t-90)/120};lold=null}
+  return {...rc[lpos.i],al:1};
+}
 function drawLoupe(now,g){
   const age=now-loupeT;if(!set.loupe||age>1200||!g)return;
   if(set.loupe===1)return drawPov(now,g,age);
-  const e0=g.ct.evs[0],o=g.obs.find(x=>x.from===0);if(!e0||e0.t!=='ball'||!o)return;
-  const gp=g.ct.pts[e0.k],ob=o.pts[0],C={x:(gp[0]+ob[0])/2,y:(gp[1]+ob[1])/2};
-  const Cs=M.transformPoint(new DOMPoint(C.x,C.y)),Bs=M.transformPoint(new DOMPoint(balls[0].x,balls[0].y));
-  const r=Math.max(46,Math.min(84,Math.min(cw,ch)*.2)),z=Math.max(2.5,Math.min(6,r/(3.4*R*scale)));
-  const far=q=>Math.min(Math.hypot(q[0]-Cs.x,q[1]-Cs.y),Math.hypot(q[0]-Bs.x,q[1]-Bs.y),lfing?Math.hypot(q[0]-lfing.x,q[1]-lfing.y)*.8:1e9);
-  if(!lpos||lpos.w||far([lpos.x,lpos.y])<r*1.4){const q=[[r+6,r+6],[cw-r-6,r+6],[r+6,ch-r-6],[cw-r-6,ch-r-6]].reduce((a,b)=>far(b)>far(a)?b:a);lpos={x:q[0],y:q[1]}}
-  const al=Math.max(0,Math.min(1,(1200-age)/250));
+  const e0=g.ct.evs[0],o=e0&&e0.t==='ball'?g.obs.find(x=>x.from===0):null;
+  /* the line slips off the ball for a moment while you turn: hold the last contact instead of blinking */
+  if(o)lcon={gp:g.ct.pts[e0.k],ob:o.pts[0],t:now,g:gameId+'|'+shotNo};else if(!lcon||now-lcon.t>400||lcon.g!==gameId+'|'+shotNo)return;
+  const {gp,ob}=lcon,C={x:(gp[0]+ob[0])/2,y:(gp[1]+ob[1])/2};
+  const Cs=M.transformPoint(new DOMPoint(C.x,C.y));
+  const r=Math.round(Math.max(46,Math.min(84,Math.min(cw,ch)*.2,spotMax()/2))),z=Math.max(2.5,Math.min(6,r/(3.4*R*scale)));
+  const sp=loupeSpot(now,g,2*r,2*r),L={x:sp.x+r,y:sp.y+r};
+  const al=Math.max(0,Math.min(1,(1200-age)/250))*sp.al*(o?1:Math.min(1,(400-now+lcon.t)/150));
   ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalAlpha=al;
-  ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=16;ctx.fillStyle='#156c3d';ctx.beginPath();ctx.arc(lpos.x,lpos.y,r,0,7);ctx.fill();ctx.shadowColor='transparent';ctx.shadowBlur=0;
-  ctx.save();ctx.beginPath();ctx.arc(lpos.x,lpos.y,r,0,7);ctx.clip();
-  const V=new DOMMatrix().scale(dpr).translate(lpos.x,lpos.y).scale(z).translate(-Cs.x,-Cs.y);
+  ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=16;ctx.fillStyle='#156c3d';ctx.beginPath();ctx.arc(L.x,L.y,r,0,7);ctx.fill();ctx.shadowColor='transparent';ctx.shadowBlur=0;
+  ctx.save();ctx.beginPath();ctx.arc(L.x,L.y,r,0,7);ctx.clip();
+  const V=new DOMMatrix().scale(dpr).translate(L.x,L.y).scale(z).translate(-Cs.x,-Cs.y);
   ctx.setTransform(V);ctx.drawImage(tcv,0,0,cw,ch);
   ctx.setTransform(V.multiply(M));const opx=px;px=1/(scale*z);
   const vr=r/(scale*z)+2*R,vis=balls.filter(b=>b.on&&Math.hypot(b.x-C.x,b.y-C.y)<vr);
   drawShadows(vis);
   drawGuide(g);
   for(const b of vis)drawBallHi(b,b.x,b.y,z);
-  ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=1.4*px;ctx.setLineDash([3*px,3*px]);ctx.beginPath();ctx.arc(gp[0],gp[1],R,0,7);ctx.stroke();ctx.setLineDash([]);
-  ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(C.x,C.y,2.4*px,0,7);ctx.fill();
+  if(o){ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=1.4*px;ctx.setLineDash([3*px,3*px]);ctx.beginPath();ctx.arc(gp[0],gp[1],R,0,7);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(C.x,C.y,2.4*px,0,7);ctx.fill()}
   px=opx;ctx.restore();
-  ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.92)';ctx.beginPath();ctx.arc(lpos.x,lpos.y,r,0,7);ctx.stroke();
+  ctx.lineWidth=3;ctx.strokeStyle='rgba(255,255,255,.92)';ctx.beginPath();ctx.arc(L.x,L.y,r,0,7);ctx.stroke();
   ctx.restore();
 }
 /* cue view: a camera low behind the cue ball looking down the shot line, over the ball.
@@ -1305,15 +1392,14 @@ function povBall(K,b,q){
   const sz=rad*P/(P/2-1);ctx.drawImage(h.cv,s[0]-sz/2,s[1]-sz/2,sz,sz);
 }
 function drawPov(now,g,age){
-  const e0=g.ct.evs[0],o=g.obs.find(x=>x.from===0);if(!e0||e0.t!=='ball'||!o)return;
-  const c=balls[0],gp=g.ct.pts[e0.k],ob=o.pts[0],Cc={x:(gp[0]+ob[0])/2,y:(gp[1]+ob[1])/2};
-  const Cs=M.transformPoint(new DOMPoint(Cc.x,Cc.y)),Bs=M.transformPoint(new DOMPoint(c.x,c.y)),oe=o.pts[o.pts.length-1],Os=M.transformPoint(new DOMPoint(oe[0],oe[1]));
-  const bw=Math.round(Math.max(170,Math.min(330,Math.min(cw,ch)*.56))),bh=Math.round(bw*.62),m=6;
-  const ctr=q=>[q[0]+bw/2,q[1]+bh/2],far=q=>{const k=ctr(q);return Math.min(Math.hypot(k[0]-Cs.x,k[1]-Cs.y),Math.hypot(k[0]-Bs.x,k[1]-Bs.y),Math.hypot(k[0]-Os.x,k[1]-Os.y)*1.3,lfing?Math.hypot(k[0]-lfing.x,k[1]-lfing.y)*.8:1e9)};
-  const cand=[[m,m],[cw-bw-m,m],[m,ch-bh-m],[cw-bw-m,ch-bh-m]];
-  if(!lpos||lpos.w!==bw||far([lpos.x,lpos.y])<Math.hypot(bw,bh)*.62){const q=cand.reduce((a,b)=>far(b)>far(a)?b:a);lpos={x:q[0],y:q[1],w:bw}}
-  const K=povCam(c,aim,Math.hypot(gp[0]-c.x,gp[1]-c.y),bw,bh),al=Math.max(0,Math.min(1,(1200-age)/250));
-  ctx.save();ctx.setTransform(dpr,0,0,dpr,lpos.x*dpr,lpos.y*dpr);ctx.globalAlpha=al;
+  /* with no ball on the line (a kick, or a gap between two balls) it looks along the aim to the cushion */
+  const e0=g.ct.evs[0],o=e0&&e0.t==='ball'?g.obs.find(x=>x.from===0):null,k0=e0?e0.k:g.ct.pts.length-1;
+  const c=balls[0],gp=g.ct.pts[k0],ob=o&&o.pts[0],Cc=ob&&{x:(gp[0]+ob[0])/2,y:(gp[1]+ob[1])/2};
+  const bw=Math.round(Math.max(150,Math.min(330,Math.min(cw,ch)*.52,spotMax()))),bh=Math.round(bw*.62);
+  const fresh=now-lseen>250,dt=now-lseen,sp=loupeSpot(now,g,bw,bh),dg=Math.min(700,Math.hypot(gp[0]-c.x,gp[1]-c.y));
+  ldist=fresh||!ldist?dg:ldist*Math.pow(Math.max(40,dg)/Math.max(40,ldist),1-Math.exp(-dt/90)); /* the camera glides when the line moves to another ball */
+  const K=povCam(c,aim,ldist,bw,bh),al=Math.max(0,Math.min(1,(1200-age)/250))*sp.al;
+  ctx.save();ctx.setTransform(dpr,0,0,dpr,sp.x*dpr,sp.y*dpr);ctx.globalAlpha=al;
   ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=16;ctx.fillStyle='#16100c';ctx.beginPath();ctx.roundRect(0,0,bw,bh,12);ctx.fill();ctx.shadowColor='transparent';ctx.shadowBlur=0;
   ctx.save();ctx.beginPath();ctx.roundRect(0,0,bw,bh,12);ctx.clip();
   const room=ctx.createLinearGradient(0,0,0,bh);room.addColorStop(0,'#0f0b08');room.addColorStop(1,'#3a2a1e');ctx.fillStyle=room;ctx.fillRect(0,0,bw,bh);
@@ -1336,7 +1422,7 @@ function drawPov(now,g,age){
   for(const q of PX.portal)povFill(K,circ3(q.x,q.y,.3,q.r),q.col);
   for(const k of PX.bump){povFill(K,circ3(k.x,k.y,R*1.6,k.r),'#ff5fa8');povFill(K,circ3(k.x,k.y,R*1.62,k.r*.55),'#fff1b0')}
   // guide: ball paths at centre height
-  const {ct,L,B}=g,lastK=ct.pts.length-1,k0=e0.k;
+  const {ct,L,B}=g,lastK=ct.pts.length-1;
   povLine(K,ct.pts.slice(0,k0+1),R,'rgba(255,255,255,.85)',1.6,[6,6]);
   const kb=ct.evs[1+B]?ct.evs[1+B].k:lastK,cp=cutPath(ct,k0,kb,L);povLine(K,cp.pts,R,'rgba(255,255,255,.45)',1.3,[3,5]);
   g.obs.forEach((x,i)=>{
@@ -1353,7 +1439,7 @@ function drawPov(now,g,age){
     if(t.b){povBall(K,t.b,t.q);continue}
     const s=povS(K,t.q),r=K.f*R/t.q[2];ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=1.4;ctx.setLineDash([3,3]);ctx.beginPath();ctx.arc(s[0],s[1],r,0,7);ctx.stroke();ctx.setLineDash([]);
   }
-  const cq=povC(K,Cc.x,Cc.y,R);if(cq[2]>NEAR){const s=povS(K,cq);ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(s[0],s[1],2.6,0,7);ctx.fill()}
+  const cq=Cc&&povC(K,Cc.x,Cc.y,R);if(cq&&cq[2]>NEAR){const s=povS(K,cq);ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(s[0],s[1],2.6,0,7);ctx.fill()}
   // the cue: tip behind the cue ball (offset by spin), rising gently toward the camera
   const dx=Math.cos(aim),dy=Math.sin(aim),s0=R+4+power*70,off=spin.x*R*.5;
   const tip=[c.x-dx*s0-dy*off,c.y-dy*s0+dx*off,R-spin.y*R*.5],but=[tip[0]-dx*440,tip[1]-dy*440,tip[2]+34];
@@ -1377,7 +1463,7 @@ function frame(t){
     if(watch)watchTick();
     else if(moving){
       for(let i=0;i<STEPS;i++)step(balls,realEv);spinBalls(1/60);recFrame();
-      if(++shotTicks>45*60)for(const b of balls){b.vx=b.vy=b.sx=b.sy=b.wz=0}
+      if(++shotTicks>45*60)for(const b of balls){b.vx=b.vy=b.sx=b.sy=b.wz=b.z=b.fz=0;b.fp=null}
       const net=mode==='online'&&gr;if(net&&++moF%3===0)pushMo();
       if(!anyMoving(balls)){moving=false;if(net)pushMo();endShot();if(net)netAfterShot()}
     }
@@ -1437,7 +1523,8 @@ const endDrag=e=>{
 };
 cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
 
-/* fine-aim wheel: drag along it for small turns (faster drags turn more), tap or hold an end to nudge */
+/* fine-aim wheel: drag along it for small turns (faster drags turn more), tap an end for one small step.
+   Holding an end does nothing more: it used to keep turning, which ran away from you. */
 const wheel=$('wheel');let wd=null,wOff=0;
 function turnAim(d){if(!canShoot())return;aim=wrapA(aim+d);loupeT=performance.now();lfing=null;wheel.setAttribute('aria-valuenow',Math.round((aim*180/Math.PI+360)%360))}
 const roll=d=>{wOff=(wOff+d)%900;wheel.style.setProperty('--wo',wOff.toFixed(1)+'px')};
@@ -1445,23 +1532,21 @@ const NUDGE=.0012;
 wheel.addEventListener('pointerdown',e=>{
   if(!canShoot())return;e.preventDefault();wheel.setPointerCapture(e.pointerId);
   const r=wheel.getBoundingClientRect(),v=r.height>r.width,pos=v?e.clientY:e.clientX,mid=v?r.top+r.height/2:r.left+r.width/2;
-  wd={v,start:pos,last:pos,t:performance.now(),moved:false,dir:pos<mid?-1:1,n:0,rep:0};
-  const rep=()=>{if(!wd||wd.moved)return;wd.n++;turnAim(wd.dir*(wd.n>24?NUDGE*4:NUDGE));roll(wd.dir*3);wd.rep=setTimeout(rep,45)};
-  wd.rep=setTimeout(rep,380);
+  wd={v,start:pos,last:pos,t:performance.now(),moved:false,dir:pos<mid?-1:1};
 });
 wheel.addEventListener('pointermove',e=>{
   if(!wd)return;const pos=wd.v?e.clientY:e.clientX,now=performance.now();
-  if(!wd.moved){if(Math.abs(pos-wd.start)<5)return;wd.moved=true;clearTimeout(wd.rep);wd.last=pos;wd.t=now;return}
-  const d=pos-wd.last,sp=Math.abs(d)/Math.max(4,now-wd.t),k=1+Math.min(3,Math.max(0,(sp-.35)*4));
-  turnAim(d*.0005*k*(e.shiftKey?.25:1));roll(d);wd.last=pos;wd.t=now;
+  if(!wd.moved){if(Math.abs(pos-wd.start)<5)return;wd.moved=true;wd.last=pos;wd.t=now;return}
+  const d=pos-wd.last,sp=Math.abs(d)/Math.max(4,now-wd.t),k=1+Math.min(3,Math.max(0,(sp-.45)*4));
+  turnAim(d*.0003*k*(e.shiftKey?.25:1));roll(d);wd.last=pos;wd.t=now;
 });
-const wEnd=e=>{if(!wd)return;clearTimeout(wd.rep);if(!wd.moved&&!wd.n&&e.type==='pointerup'){turnAim(wd.dir*NUDGE);roll(wd.dir*3)}wd=null};
+const wEnd=e=>{if(!wd)return;if(!wd.moved&&e.type==='pointerup'){turnAim(wd.dir*NUDGE);roll(wd.dir*3)}wd=null};
 wheel.addEventListener('pointerup',wEnd);wheel.addEventListener('pointercancel',wEnd);
 const arrowAim=e=>{const k={ArrowUp:-1,ArrowLeft:-1,ArrowDown:1,ArrowRight:1}[e.key];if(!k||!canShoot())return false;
   e.preventDefault();turnAim(k*(e.shiftKey?NUDGE*5:NUDGE));roll(k*3);return true};
 wheel.addEventListener('keydown',arrowAim);
 const wheelAim=e=>{if(!canShoot())return;e.preventDefault();let d=e.deltaY||e.deltaX;if(e.deltaMode===1)d*=33;else if(e.deltaMode===2)d*=300;
-  d=Math.max(-120,Math.min(120,d));turnAim(d*NUDGE/100*(e.shiftKey?5:1));roll(d*.08)};
+  d=Math.max(-120,Math.min(120,d));turnAim(d*NUDGE/160*(e.shiftKey?5:1));roll(d*.08)};
 cv.addEventListener('wheel',wheelAim,{passive:false});wheel.addEventListener('wheel',wheelAim,{passive:false});
 
 const powV=()=>powerEl.clientHeight>powerEl.clientWidth;
@@ -1516,6 +1601,7 @@ const OPTS=[
   {k:'ext',t:'Long guide',o:['Always','5 a game','3 a game','Never'],h:'With a limit, tap the eye button by the power bar to use the long guide for one shot. Otherwise you see the short guide.'},
   {k:'call',t:'Call the pocket for the 8',o:['Off','On'],h:'The pocket the 8 is heading for is called for you; tap a pocket to change it. Sinking the 8 anywhere else loses. Online, the host\'s choice counts.'},
   {k:'loupe',t:'Aim view',o:['Off','Cue view','Close-up'],h:'While you fine-tune the aim: look down the cue over the cue ball, or see a close-up of where the balls meet.'},
+  {k:'brk',t:'First break',o:['Coin flip','Take turns'],h:'Who breaks the first game of a match (or a single game). In a match the break alternates after that.'},
   {k:'replay',t:'Automatic replays',o:['Off','Winning shot','Great shots'],h:'Great shots: banks, combinations, kicks and doubles. Any shot can be replayed with the Replay button.'},
   {k:'cpu',t:'Computer skill',o:['Easy','Medium','Hard']},
   {k:'sound',t:'Sound',o:['Off','On']}];
@@ -1881,7 +1967,7 @@ async function initRoom(){
   inClaude=!!(window.claude&&typeof window.claude.use==='function');setupApp();
   if(inClaude)try{room=await window.claude.use('room')}catch(e){room=null}
   roomTried=true;
-  if(room){room.onPeers(lobbyChanged,()=>{room=null;onRender()});room.onConnection(()=>onRender());pushLobby()}
+  if(room){lobbyOff=room.onPeers(lobbyChanged,lobbyErr);room.onConnection(()=>onRender());pushLobby()}
   let sv=null;try{sv=JSON.parse(localStorage.getItem(ONLINE_KEY)||'null')}catch(e){}
   if(!(sv&&typeof sv.room==='string'&&Date.now()-sv.t<6*3600e3))sv=null;
   const m=!inClaude&&/^#play-([a-z0-9]{5})$/i.exec(location.hash);
@@ -1901,6 +1987,16 @@ addEventListener('hashchange',()=>{
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   const code=m[1].toUpperCase();if(!(gr&&gName==='link-'+code))joinLink(code);
 });
+const ROOM_FATAL=['not_permitted','revoked','not_granted','capability_disabled','capability_removed','transform_error'];
+/* the lobby ended: for good if we may not be here, otherwise listen again in a while (game rooms carry on by themselves) */
+let lobbyTries=0,lobbyErrAt=0,lobbyOff=null;
+function lobbyErr(e){
+  if(!room)return;
+  try{if(typeof lobbyOff==='function')lobbyOff()}catch(x){}lobbyOff=null;
+  if(ROOM_FATAL.includes(e&&e.code)){room=null;return onRender()}
+  const now=Date.now();if(now-lobbyErrAt>120000)lobbyTries=0;lobbyErrAt=now;
+  const r=room;setTimeout(()=>{if(room===r)try{lobbyOff=room.onPeers(lobbyChanged,lobbyErr);pushLobby()}catch(x){}},Math.min(30000,2000*2**lobbyTries++));
+}
 function pushLobby(){
   if(!room)return;
   room.presence({pool:{v:1,name:myName(),av:avLite(av[0]),st:gr&&online()?'game':lobby.st,inv:lobby.inv,room:lobby.room,no:lobby.no}}).catch(()=>{});
@@ -1931,7 +2027,7 @@ async function acceptInvite(peer){
   const t=lobbyPeers().find(p=>p.peer===peer);if(!t)return hideToast();
   hideToast();lobby={st:'idle',inv:null,room:null,no:null};
   await joinGame(t.presence.pool.room,1,null);
-  if(gr){oppName=pName(t);oppAv=pAv(t);enterOnline();say(`Joining ${oppName}'s table…`)}
+  if(gr){saveOnline(null);oppName=pName(t);oppAv=pAv(t);enterOnline();say(`Joining ${oppName}'s table…`)}
 }
 function declineInvite(peer){hideToast();lobby.no=peer;pushLobby();setTimeout(()=>{if(lobby.no===peer){lobby.no=null;pushLobby()}},6000)}
 function showToast(p){
@@ -1941,12 +2037,51 @@ function showToast(p){
 }
 function hideToast(){toastPeer=null;$('toast').hidden=true}
 
+/* a game room that joins again by itself when the platform loses it (a phone changing network), and sends our whole state again */
+async function roomTable(name){
+  const R=room,T={me:{},cb:null,end:null,r:await R.join(name),dead:false,last:[],tries:0,t:0,hold:false,ht:0};
+  const fatal=c=>ROOM_FATAL.includes(c);
+  const quit=()=>{if(!T.dead){T.dead=true;clearTimeout(T.t);clearTimeout(T.ht);if(T.end)T.end()}};
+  const others=ps=>ps.some(p=>!p.sameTab);
+  /* after a rejoin the first list may come before the others' presence does: keep the last one for a few seconds */
+  function hook(r,again){
+    const t0=performance.now();
+    r.onPeers(()=>{
+      if(T.r!==r||T.dead)return;T.tries=0;const ps=r.peers(),w=4000-(performance.now()-t0);
+      if(again&&w>0&&!others(ps)&&others(T.last)){
+        T.hold=true;clearTimeout(T.ht);T.ht=setTimeout(()=>{if(T.r===r&&T.hold&&!T.dead){T.hold=false;T.last=r.peers();if(T.cb)T.cb()}},w);return}
+      if(T.hold){T.hold=false;clearTimeout(T.ht)}
+      T.last=ps;if(T.cb)T.cb();
+    },e=>{
+      if(T.r!==r||T.dead)return;T.r=null;T.hold=false;clearTimeout(T.ht);
+      if(fatal(e&&e.code))return quit();
+      if(T.cb)T.cb();retry();
+    });
+  }
+  async function rejoin(){
+    if(T.dead||T.r)return;
+    let r;try{r=await R.join(name)}catch(e){return fatal(e&&e.code)?quit():retry()}
+    if(T.dead){r.leave().catch(()=>{});return}
+    T.r=r;if(Object.keys(T.me).length)r.presence(T.me).catch(()=>{});hook(r,true);
+  }
+  function retry(){if(!T.dead){clearTimeout(T.t);T.t=setTimeout(rejoin,Math.min(5000,1000*2**T.tries++))}}
+  hook(T.r);
+  return{
+    presence(p){if(T.dead||!p||typeof p!=='object')return Promise.resolve();Object.assign(T.me,p);return T.r?T.r.presence(p):Promise.resolve()},
+    peers(){return T.r&&!T.hold?T.r.peers():T.last},
+    onPeers(cb,end){T.cb=cb;T.end=end},
+    get ended(){return false},
+    get lost(){return !T.dead&&(!T.r||T.hold)},
+    poke(){if(!T.dead&&!T.r){clearTimeout(T.t);T.tries=0;rejoin()}},
+    leave(){T.dead=true;clearTimeout(T.t);clearTimeout(T.ht);const r=T.r;T.r=null;return r?r.leave():Promise.resolve()}
+  };
+}
 async function joinGame(name,s,saved,fresh){
   const lk=LINK_RE.test(name);
   if(!room&&!lk)return;
-  try{if(gr&&gName!==name){await gr.leave().catch(()=>{});gr=null}if(!gr)gr=lk?linkTable(name.slice(5),s,!!fresh):await room.join(name)}
+  try{if(gr&&gName!==name){await gr.leave().catch(()=>{});gr=null}if(!gr)gr=lk?linkTable(name.slice(5),s,!!fresh):await roomTable(name)}
   catch(e){gr=null;onNoteText='Could not open a table just now. Try again.';return onRender()}
-  gName=name;seat=s;opp=null;oppPres=null;oppG='';watch=null;
+  gName=name;seat=s;opp=null;oppPres=null;oppG='';watch=null;wasLost=false;
   if(saved&&typeof saved.seq==='number'&&Array.isArray(saved.b)){enterOnline();seq=0;stBy=9;applyState(saved);publishState(saved.rec,true)}
   pushGame();
   gr.onPeers(gameChanged,()=>{gr=null;if(online())say('Lost the connection to the online table.');onRender()});
@@ -1966,8 +2101,11 @@ function leaveGame(){
   mode='cpu';for(const x of $('modes').children)x.setAttribute('aria-pressed',String(x.dataset.m==='cpu'));
   newGame();pushLobby();
 }
+let wasLost=false;
 function gameChanged(){
   if(!gr)return;
+  const lost=!!gr.lost;
+  if(lost!==wasLost){wasLost=lost;if(online()&&!over&&!moving&&!wheelRun&&!tossing)say(lost?'Lost the connection. Reconnecting…':turnMsg())}
   const o=gr.peers().filter(p=>!p.sameTab&&p.presence&&p.presence.g&&p.presence.g.v===1&&p.presence.g.seat===1-seat).sort((a,b)=>b.updatedAt-a.updatedAt)[0]||null;
   const had=!!opp;opp=o;
   if(o){
@@ -1975,13 +2113,16 @@ function gameChanged(){
     if(gk2!==oppG){oppG=gk2;oppName=typeof g.name==='string'&&g.name.trim()?g.name.trim().slice(0,12):'Opponent';oppAv=cleanAv(g.av,GHOST);syncNames();if(online())panels()}
     if(lobby.st==='wait'){lobby={st:'idle',inv:null,room:null,no:null}}
     if(!online()){enterOnline()}
-    if(!had){pushLobby();if(seat===0&&seq===0)newOnlineGame(true);else if(seq&&!moving)say(`${oppName} is here. ${turnMsg()}`)}
+    if(!had&&!seq)saveOnline(null);
+    if(!had){pushLobby();if(seat===0&&seq===0){if(spin0);else if(set.game==='party'&&set.pm==='surprise'&&!wheelRun){spin0=true;rollParty(()=>{spin0=false;if(seq===0)newOnlineGame(true)},true)}else newOnlineGame(true)}else if(seq&&!moving)say(`${oppName} is here. ${turnMsg()}`)}
     if(o.presence!==oppPres){oppPres=o.presence;readOpp(o.presence)}
-  }else if(had&&online()){say(gr.ended?`${oppName} left the game. Tap New to start another one.`:`${oppName} left the table. The game carries on if they come back.`)}
+  }else if(had&&online()){say(gr.ended?`${oppName} left the game. Tap New to start another one.`:!LINK_RE.test(gName)||gr.away?`${oppName} left the table. The game carries on if they come back.`
+    :navigator.onLine===false?'You’re offline. The game carries on when you’re back online.':`Lost touch with ${oppName}. Reconnecting…`)}
   onRender();
 }
 function readOpp(pr){
-  const st=pr.st,sh=pr.shot,mo=pr.mo,lv=pr.live;
+  const st=pr.st,sh=pr.shot,mo=pr.mo,lv=pr.live,wh=pr.wh;
+  if(wh&&typeof wh.k==='string'&&Array.isArray(wh.ids))remoteWheel(wh);
   if(st&&typeof st.seq==='number'&&Array.isArray(st.b)){
     if(watch&&st.gn===gn&&st.seq===watch.pre+1){if(!watch.fin)watch.fin=st}
     else if(st.seq>seq||(st.seq===seq&&st.by<stBy)){if(watch){watch=null;moving=false}applyState(st)}
@@ -2005,20 +2146,24 @@ function placeBalls(arr){
   balls.sort((a,b)=>a.n-b.n);balls.forEach((b,i)=>b.i=i);
 }
 function resetForGame(){
+  coinStop();
   stopReplay(false);rec=null;lastRec=null;visit=0;myShots=0;called=null;callLock=false;
   stopShow();moodT.forEach(clearTimeout);moods=['idle','idle'];over=false;winner=-1;$('over').hidden=true;
   sinking=[];shot=null;watch=null;peekOn=false;peeks=[EXTN[set.ext],EXTN[set.ext]];spin={x:0,y:0};showSpin();setPower(0);gk='';uiKey='';
 }
 function applyState(st,quiet){
   const wasMine=cur===seat&&!over;
-  if(st.gn!==gn){gn=st.gn;resetForGame()}
+  if(st.gn!==gn){gn=st.gn;resetForGame();if(wheelRun&&wheelRun.o.k)wheelRun.stop()}
+  if(st.cf&&st.cf===st.gn&&st.cf!==seenCf&&st.br&&!st.sn){seenCf=st.cf;const w=st.cur===1?1:0;setTimeout(()=>coinFlip(w),0)}
   const gt=st.gt==='9'?'9':'8';if(gt!==game){game=gt;syncTitle()}
   const pt=PARTY[st.pt]&&st.pt!=='gyro'?st.pt:null;if(pt!==party){applyParty(pt);syncTitle()}
-  if(party&&st.px){const lk=st.px.lk|0;if(PX.lucky>=0&&lk>=0&&lk<6)PX.lucky=lk;if(PX.tiltOn&&Array.isArray(st.px.tl)){const t=st.px.tl.map(v=>Math.max(-RL,Math.min(RL,+v||0)));PX.tilt=t}gk=''}
+  if(party&&st.px){const lk=st.px.lk|0;if(PX.lucky>=0&&lk>=0&&lk<6)PX.lucky=lk;if(PX.tiltOn&&Array.isArray(st.px.tl)){const t=st.px.tl.map(v=>Math.max(-RLP,Math.min(RLP,+v||0)));PX.tilt=t}gk=''}
   const mt=st.mt,mn=mt&&[1,3,5,7].includes(mt.n)?mt.n:1,mw=mt&&Array.isArray(mt.w)?mt.w.map(v=>Math.max(0,Math.min(4,v|0))):[0,0];match={n:mn,w:[mw[0]|0,mw[1]|0],g:mt?Math.max(0,mt.g|0):0};
   seq=st.seq;stBy=st.by;placeBalls(st.b);onRules={call:st.rl&&st.rl.call?1:0};called=null;callLock=false;
   const gv=x=>x==='solid'||x==='stripe'?x:null;
   cur=st.cur===1?1:0;groups=[gv(st.g&&st.g[0]),gv(st.g&&st.g[1])];hand=!!st.h;kitchen=!!st.k;isBreak=!!st.br;shotNo=st.sn|0;
+  if(isBreak&&!shotNo){booted=true;lastBrk=cur;brk0=(cur+match.g)%2}
+  if(tossing&&cfW!==cur)setTimeout(()=>{if(tossing&&cfW!==cur&&isBreak&&!shotNo)coinFlip(cur)},0);
   moving=false;power=0;saveOnline(st);gk='';uiKey='';
   if(st.ov){if(!over)finish(st.w===1?1:0,st.w===seat?'You won.':`${oppName} won.`,true)}
   else{
@@ -2029,19 +2174,21 @@ function applyState(st,quiet){
   panels();
 }
 const turnMsg=()=>over?`${winner===seat?'You':oppName} won this one.`:cur===seat?(hand?(isBreak?'You break. You can move the white ball first.':'Your turn, ball in hand. Drag the cue ball to move it.'):'Your turn.'):`${oppName}'s turn.`;
-function newOnlineGame(fresh){
+/* fresh: a new match; same: a restart, which keeps the match length (as a rematch does) whoever taps it */
+function newOnlineGame(fresh,same){
   const os=opp&&opp.presence.st;if(game!=='9')game='8';
-  if(fresh){const ids=partyIds(true);applyParty(set.game==='party'?pickParty(ids):null)}partyRoll();
-  if(fresh||matchDone())match={n:set.match,w:[0,0],g:0};
+  {const ids=partyIds(true),tn=tableNext;tableNext=null;if(ids.includes(tn))applyParty(tn);else if(fresh)applyParty(set.game==='party'?pickParty(ids):null)}partyRoll();
+  if(fresh||matchDone())match={n:fresh&&!same?set.match:match.n,w:[0,0],g:0};
   rack();gn=Math.max(gn,os?os.gn|0:0)+1;seq=Math.max(seq,os?os.seq|0:0)+1;resetForGame();
-  cur=match.n>1?match.g%2:0;groups=[null,null];hand=true;kitchen=true;isBreak=true;moving=false;shotNo=0;aim=0;onRules={call:set.call?1:0};
+  booted=true;cur=breaker();const flip=flipNow;if(flip){cfGn=gn;seenCf=gn}groups=[null,null];hand=true;kitchen=true;isBreak=true;moving=false;shotNo=0;aim=0;onRules={call:set.call?1:0};
   publishState(null);panels();syncTitle();
   say(`${match.n>1?`Best of ${match.n} · game ${match.g+1}. `:''}${game==='9'?'9-Ball. ':''}${cur===seat?`You break against ${oppName}.`:`${oppName} breaks.`}`);
+  if(flip)coinFlip(cur);
 }
 function publishState(rec,keep){
   if(!gr)return;if(!keep)stBy=seat;
   for(const b of balls)if(b.on){b.x=r3(b.x);b.y=r3(b.y)}
-  const st={seq,by:stBy,gn,b:snapB(r3),cur,g:groups,h:hand?1:0,k:kitchen?1:0,br:isBreak?1:0,sn:shotNo,ov:over?1:0,w:winner,rl:onRules,gt:game,mt:match,pt:party,px:party?{lk:PX.lucky,tl:PX.tilt.map(v=>Math.round(v*10)/10)}:null,rec:rec||null};
+  const st={seq,by:stBy,gn,b:snapB(r3),cur,g:groups,h:hand?1:0,k:kitchen?1:0,br:isBreak?1:0,sn:shotNo,ov:over?1:0,w:winner,rl:onRules,gt:game,mt:match,cf:cfGn===gn&&isBreak&&!shotNo?gn:0,pt:party,px:party?{lk:PX.lucky,tl:PX.tilt.map(v=>Math.round(v*10)/10)}:null,rec:rec||null};
   gr.presence({st}).catch(()=>{});saveOnline(st);
 }
 function saveOnline(st){if(gr)try{localStorage.setItem(ONLINE_KEY,JSON.stringify({room:gName,seat,t:Date.now(),st}))}catch(e){}}
@@ -2053,7 +2200,7 @@ function netShoot(p,sp){
 function netEvent(t,a,b,v){
   if(t==='ball')netEv.push([++evK,'b',Math.round(v)]);else if(t==='rail')netEv.push([++evK,'r',Math.round(v)]);
   else if(t==='pot')netEv.push([++evK,'p',a.n,pockets.indexOf(b)]);
-  if(netEv.length>14)netEv.shift();
+  if(netEv.length>14){const i=netEv.findIndex(e=>e[1]!=='p');netEv.splice(i<0?0:i,1)}
 }
 function pushMo(){if(gr)gr.presence({mo:{key:shotKey,f:moF,b:snapB(),ev:netEv.slice()}}).catch(()=>{})}
 function netAfterShot(){
@@ -2137,82 +2284,161 @@ function loadPeer(){
     el.onload=()=>window.Peer?ok(window.Peer):next();el.onerror=()=>{el.remove();next()};document.head.appendChild(el)};next()});
 }
 function linkTable(code,s,fresh){
-  const T={me:{},them:null,cb:null,ended:false,dead:false,peer:null,conn:null,cid:'',lastIn:0,tries:0,everOn:false,claimed:false,timers:new Set()};
+  /* Each side listens on an id made from the code: the host on PID+code, the guest on PID+code-2. A phone that changes
+     network leaves its last id held by a dead socket for a minute or more, so it then takes a spare of its id (-b, -c), or
+     any id when those are held too. Callers try the other side's ids in turn. The guest always calls; the host calls only
+     while it is off its own id, and when both call at once the host keeps its own call and the guest takes it. */
+  const T={me:{},them:null,cb:null,ended:false,dead:false,peer:null,k:-2,conn:null,out:false,cid:'',hcid:'',lastIn:0,tries:0,miss:0,nf:0,idTry:0,ti:0,
+    everOn:false,claimed:false,idle:0,lastPoke:-1e9,lastRef:-1e9,gone:false,held:[],sp:2,timers:new Set()};
+  const ids=b=>[b,b+'-b',b+'-c'];
+  const MINE=ids(PID+code+(s?'-2':'')),THEIRS=ids(PID+code+(s?'':'-2'));
   const later=(f,ms)=>{const id=setTimeout(()=>{T.timers.delete(id);if(!T.dead)f()},ms);T.timers.add(id)};
   const status=k=>{if(!T.dead){link.stat=k;onRender()}};
   const changed=()=>{if(!T.dead&&T.cb)T.cb()};
+  const live=()=>!!(T.conn&&T.conn.open);
   const send=m=>{const c=T.conn;if(c&&c.open)try{c.send(m)}catch(e){}};
+  /* an open line closed or went quiet */
   function drop(){
-    const c=T.conn;T.conn=null;if(c)try{c.close()}catch(e){}
+    const c=T.conn;T.conn=null;T.out=false;if(c)try{c.close()}catch(e){}
     if(T.them){T.them=null;changed()}
     if(T.dead)return;
-    if(s===1&&!T.ended)later(dial,1500);
     status(s===0?'wait':T.ended?'ended':'retry');
+    if(!T.ended)refresh();
   }
-  function use(c){
-    const old=T.conn;T.conn=c;if(old&&old!==c)try{old.close()}catch(e){}
+  /* a call that never opened: no such id, or no answer, means try their next id; two with no answer at all mean our
+     signalling socket is probably dead */
+  /* the next of their ids to call: their own id between the spares, skipping a spare that just gave no answer */
+  function nextId(held){
+    const now=performance.now();if(held)T.held[T.ti]=now;
+    const o=T.ti?[0,3-T.ti,T.ti]:(T.sp=3-T.sp,[T.sp,3-T.sp,0]),f=o.find(i=>!i||!(now-(T.held[i]||-1e9)<60000));
+    T.ti=f===undefined?o[0]:f;
+  }
+  function fail(c,answered,skip){
+    if(T.conn!==c)return;T.conn=null;T.out=false;try{c.close()}catch(e){}
+    if(skip||!answered)nextId(!answered);
+    if(!answered&&++T.miss>=2){T.miss=0;return refresh()}
+    later(kick,skip?300:1500);
+  }
+  function use(c,out){
+    const old=T.conn;T.conn=c;T.out=out;if(old&&old!==c)try{old.close()}catch(e){}
+    let up=false;
     c.on('data',m=>{
       if(T.conn!==c||T.dead||!m||typeof m!=='object')return;T.lastIn=performance.now();
-      if(m.t==='hi'&&m.d&&typeof m.d==='object'){T.them={sameTab:false,presence:{...m.d},updatedAt:Date.now()};T.everOn=true;T.ended=false;status('on');changed()}
+      if(m.t==='gone'){T.gone=true;T.lastIn-=12000;return}
+      T.gone=false;
+      if(m.t==='hi'&&m.d&&typeof m.d==='object'){
+        const hc=typeof m.c==='string'?m.c.slice(0,20):'';
+        if(s===0&&out&&T.cid&&hc&&hc!==T.cid)return fail(c,true,true);
+        if(s===1&&hc)T.hcid=hc;if(s===0&&!T.cid&&hc)T.cid=hc;
+        const ix=THEIRS.indexOf(c.peer);if(ix>=0){T.ti=ix;T.held[ix]=0}
+        T.them={sameTab:false,presence:{...m.d},updatedAt:Date.now()};T.everOn=true;T.ended=false;T.miss=0;T.idle=0;status('on');changed()}
       else if(m.t==='p'&&T.them&&m.d&&typeof m.d==='object'){T.them={...T.them,presence:{...T.them.presence,...m.d},updatedAt:Date.now()};changed()}
       else if(m.t==='bye'){T.ended=true;drop()}
       else if(m.t==='full'){T.ended=true;linkEvent('full',code)}
     });
-    const hi=()=>{if(T.conn===c&&!T.dead){T.lastIn=performance.now();send({t:'hi',v:1,d:T.me})}};
+    const hi=()=>{up=true;if(T.conn===c&&!T.dead){T.lastIn=performance.now();send({t:'hi',v:1,d:T.me,c:myCid})}};
     if(c.open)hi();else c.on('open',hi);
-    c.on('close',()=>{if(T.conn===c)drop()});
-    c.on('error',()=>{if(T.conn===c)drop()});
+    const gone=()=>{if(T.conn===c){if(up)drop();else fail(c,true)}};
+    c.on('close',gone);c.on('error',gone);
   }
   function incoming(c){
     const cid=c.metadata&&typeof c.metadata.cid==='string'?c.metadata.cid.slice(0,20):'';
-    if(T.conn&&T.conn.open&&T.them&&cid!==T.cid){c.on('open',()=>{try{c.send({t:'full'})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},800)});return}
-    T.cid=cid;use(c);
+    if(s===0){
+      if(live()&&T.them&&cid!==T.cid){c.on('open',()=>{try{c.send({t:'full'})}catch(e){}setTimeout(()=>{try{c.close()}catch(e){}},800)});return}
+      /* we are calling that same id of theirs right now: keep our call, they take it */
+      if(T.conn&&T.out&&!T.conn.open&&T.cid&&cid===T.cid&&T.conn.peer===c.peer){try{c.close()}catch(e){}return}
+      T.cid=cid;
+    }else if(T.hcid&&cid!==T.hcid){try{c.close()}catch(e){}return}
+    T.miss=0;use(c,false);
   }
-  function dial(){
-    if(T.dead||T.ended)return;const p=T.peer;
-    if(!p||p.destroyed)return;
-    if(p.disconnected){try{p.reconnect()}catch(e){}return later(dial,2500)}
-    if(!p.open)return later(dial,1000);
-    if(T.conn&&T.conn.open)return;
-    let c=null;try{c=p.connect(PID+code,{reliable:true,serialization:'json',metadata:{cid:myCid}})}catch(e){}
-    if(!c)return later(dial,3000);
-    use(c);later(()=>{if(T.conn===c&&!c.open)drop()},15000);
+  function kick(){
+    if(T.dead||T.ended||T.conn)return;const p=T.peer;
+    if(!p||p.destroyed||p.disconnected||!p.open)return;
+    if(s===0&&T.k===0)return;
+    let c=null;try{c=p.connect(THEIRS[T.ti],{reliable:true,serialization:'json',metadata:{cid:myCid}})}catch(e){}
+    if(!c)return later(kick,3000);
+    use(c,true);later(()=>{if(T.conn===c&&!c.open)fail(c,false)},10000);
   }
-  function makePeer(){
-    if(T.dead)return;
+  /* a fresh signalling socket, on our own id if we can get it */
+  function refresh(){
+    if(T.dead||live())return;const p=T.peer;T.peer=null;T.k=-2;T.idle=0;
+    if(T.conn){const c=T.conn;T.conn=null;T.out=false;try{c.close()}catch(e){}}
+    if(p)try{p.destroy()}catch(e){}
+    later(()=>makePeer(0),p?700:0);
+  }
+  /* k: which of our ids to take (0 our own, 1-2 a spare), or -1 for any id */
+  function makePeer(k){
+    if(T.dead||T.peer)return;
     loadPeer().then(Peer=>{
-      if(T.dead)return;
+      if(T.dead||T.peer)return;
       const o=Object.assign({debug:0},window.POOL_PEER_OPTS||{});
-      let p;try{p=s===0?new Peer(PID+code,o):new Peer(o)}catch(e){return status('nortc')}
-      T.peer=p;
-      p.on('open',()=>{if(T.peer!==p||T.dead)return;T.tries=0;
-        if(s===0){T.claimed=true;status(T.them?'on':'wait')}else{if(!T.them)status(T.everOn?'retry':'join');dial()}});
-      p.on('connection',c=>{if(T.peer===p&&!T.dead&&s===0)incoming(c)});
-      p.on('disconnected',()=>{if(T.peer===p&&!T.dead)later(()=>{if(T.peer===p&&p.disconnected&&!p.destroyed)try{p.reconnect()}catch(e){}},2000)});
+      let p;try{p=k>=0?new Peer(MINE[k],o):new Peer(o)}catch(e){return status('nortc')}
+      T.peer=p;T.k=-2;
+      p.on('open',()=>{if(T.peer!==p||T.dead)return;T.tries=0;T.k=k;T.idTry=0;
+        if(k===0&&s===0)T.claimed=true;
+        if(!T.them)status(s===0?'wait':T.everOn?'retry':'join');
+        kick();
+        /* later, try for our own id again */
+        if(k!==0)later(()=>{if(T.peer===p&&!live())refresh()},k<0?15000:100000);
+      });
+      p.on('connection',c=>{if(T.peer===p&&!T.dead)incoming(c)});
+      /* while a line is up the signalling socket is not needed, but losing it often means the network changed:
+         the line must then prove itself within 5 s. With no line we start a new socket. */
+      p.on('disconnected',()=>{if(T.peer!==p||T.dead)return;
+        if(live())T.lastIn=Math.min(T.lastIn,performance.now()-10000);
+        later(()=>{if(T.peer===p&&p.disconnected&&!p.destroyed&&!live())refresh()},1500)});
       p.on('error',e=>{
         if(T.peer!==p||T.dead)return;const ty=e&&e.type||'';
         if(ty==='peer-unavailable'){
-          if(s!==1)return;
-          if(fresh&&!T.everOn){T.ended=true;return linkEvent('nogame',code)}
-          if(T.conn&&!T.conn.open)drop();else status('retry');return;
+          T.miss=0;
+          if(s===1&&fresh&&!T.everOn&&++T.nf>=(T.held[0]?8:2)){T.ended=true;return linkEvent('nogame',code)}
+          const c=T.conn,msg=e&&typeof e.message==='string'?e.message:'';
+          if(c&&!c.open&&T.out&&(!msg||!c.peer||msg.split(/\s+/).includes(c.peer))){
+            /* nobody can call us on a random id, and they may be on one too: get one of our ids back */
+            if(T.k<0&&performance.now()-T.lastRef>8000){T.lastRef=performance.now();nextId(false);return refresh()}
+            return fail(c,true,true);
+          }
+          if(s===1&&!T.them)status('retry');
+          return;
         }
-        if(ty==='unavailable-id'&&s===0&&fresh&&!T.claimed){T.dead=true;try{p.destroy()}catch(x){}return linkEvent('taken',code)}
+        if(ty==='unavailable-id'){
+          if(s===0&&fresh&&!T.claimed&&k===0){T.dead=true;try{p.destroy()}catch(x){}return linkEvent('taken',code)}
+          T.peer=null;try{p.destroy()}catch(x){}
+          /* our own id once more in a moment (our own last socket may still be closing), then a spare, then any id */
+          if(k===0&&T.idTry++<1)return later(()=>makePeer(0),1500);
+          return later(()=>makePeer(k>=0&&k<MINE.length-1?k+1:-1),200);
+        }
         if(ty==='browser-incompatible')return status('nortc');
-        if(ty==='webrtc'){if(T.conn&&!T.conn.open)drop();return}
+        if(ty==='webrtc'){if(T.conn&&!T.conn.open)fail(T.conn,true);return}
         if(!T.them)status('net');
-        if(p.destroyed){T.peer=null;T.tries++;later(makePeer,Math.min(12000,1500*T.tries))}
-        else if(p.disconnected)later(()=>{if(T.peer===p&&p.disconnected&&!p.destroyed)try{p.reconnect()}catch(x){}},2500);
+        if(p.destroyed){T.peer=null;T.tries++;later(()=>makePeer(0),Math.min(5000,1200*T.tries))}
+        else if(p.disconnected&&!live())later(()=>{if(T.peer===p)refresh()},Math.min(5000,1200*++T.tries));
       });
-    },()=>{T.tries++;status('noload');later(makePeer,4000)});
+    },()=>{T.tries++;status('noload');later(()=>makePeer(0),4000)});
   }
-  T.hb=setInterval(()=>{if(T.dead)return;const c=T.conn;if(!c||!c.open)return;send({t:'k'});if(T.them&&performance.now()-T.lastIn>15000)drop()},2500);
-  makePeer();
+  T.hb=setInterval(()=>{
+    if(T.dead)return;const now=performance.now();
+    if(live()){T.idle=0;send({t:'k'});if(now-T.lastIn>15000)drop();return}
+    if(!T.idle)T.idle=now;
+    /* a host waiting on its own id renews its signalling socket now and then, in case it died without a word */
+    if(s===0&&T.k===0&&!T.conn&&now-T.idle>45000)refresh();
+  },2500);
+  makePeer(0);
   return{
     presence(p){if(p&&typeof p==='object'&&!T.dead){Object.assign(T.me,p);send({t:'p',d:p})}return Promise.resolve()},
     peers(){return T.them?[T.them]:[]},
     onPeers(cb){T.cb=cb},
     get ended(){return T.ended},
-    poke(){if(T.dead)return;T.lastIn=performance.now();const p=T.peer;if(p&&p.disconnected&&!p.destroyed)try{p.reconnect()}catch(e){}if(s===1&&!(T.conn&&T.conn.open))dial()},
+    /* they said their page was closing */
+    get away(){return T.gone},
+    closing(){send({t:'gone'})},
+    /* back on the page, or the network changed: check the line within 5 s, or get a new socket and call again */
+    poke(strong){
+      if(T.dead||T.ended)return;const now=performance.now();
+      if(live()){T.lastIn=now-10000;send({t:'k'});return}
+      const p=T.peer;
+      if((strong&&now-T.lastPoke>8000)||!p||p.destroyed||p.disconnected){T.lastPoke=now;refresh()}else kick();
+    },
     leave(){
       if(T.dead)return Promise.resolve();send({t:'bye'});T.dead=true;clearInterval(T.hb);T.timers.forEach(clearTimeout);T.timers.clear();
       const c=T.conn,p=T.peer;setTimeout(()=>{try{c&&c.close()}catch(e){}try{p&&p.destroy()}catch(e){}},400);return Promise.resolve();
@@ -2255,6 +2481,8 @@ function copyLink(b){
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,fb);else fb();
 }
 function shareLink(){const u=linkUrl(link.code);if(u&&navigator.share)navigator.share({title:'8 Ball Pool',text:`Play 8-ball pool with me! Game code ${link.code}`,url:u}).catch(()=>{})}
+/* how long the match is: the player who starts the online game picks */
+const matchRow=()=>`<div class="opt"><div class="ol" id="ol-om">Match</div><div class="seg sm" role="group" aria-labelledby="ol-om">${[1,3,5,7].map(n=>`<button data-on="m${n}" aria-pressed="${set.match===n}">${n===1?'One game':`Best of ${n}`}</button>`).join('')}</div></div>`;
 function linkPanel(){
   const L=link,c=esc(L.code);let h='';
   const trouble=L.stat==='net'?'Can’t reach the matchmaking service right now. Still trying…'
@@ -2267,14 +2495,14 @@ function linkPanel(){
       h+=`<div class="codebox"><span>Game code</span><b>${c}</b></div>`;
       if(u)h+=`<div class="linkrow"><input id="lurl" readonly value="${esc(u)}" aria-label="Game link"></div>
         <div class="sprow"><button ${navigator.share?'':'class="pri" '}data-on="copy">Copy link</button>${navigator.share?'<button class="pri" data-on="share">Share link</button>':''}</div>`;
-      h+=`<p class="onnote">${u?'Send this link to a friend. The game starts as soon as they open it':'Send this code to a friend. The game starts as soon as they enter it'}, and you break. Keep this page open while you wait.</p>`;
+      h+=`<p class="onnote">${u?'Send this link to a friend. The game starts as soon as they open it':'Send this code to a friend. The game starts as soon as they enter it'}.${set.brk?'':' A coin toss decides who breaks.'} Keep this page open while you wait.</p>${matchRow()}`;
     }
     h+='<button data-on="lcancel">Cancel</button>';
   }else if(L.st==='join'){
     h+=`<p class="onnote">${trouble||(L.stat==='retry'?`Looking for game <b>${c}</b>… If your friend closed the page, ask them to open it again.`:`Joining game <b>${c}</b>…`)}</p><button data-on="lcancel">Cancel</button>`;
   }else{
     h+=`<p class="onnote">Play a friend on another phone or computer. Start a game and send them the link, or type the code they sent you. No sign-up needed.</p>
-      <button class="pri" data-on="host">Start a game</button>
+      <div class="onstart">${matchRow()}<button class="pri" data-on="host">Start a game</button></div>
       <form class="joinrow" id="joinf"><input id="jcode" maxlength="5" placeholder="Friend’s code" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Game code"><button type="submit">Join</button></form>`;
     if(L.err)h+=`<p class="onnote">${esc(L.err)}</p>`;
   }
@@ -2292,7 +2520,7 @@ function onRender(){
     const con=room?room.connected():true;
     h+=`<div class="onrow me"><span class="av">${avatarSVG(av[0])}</span><div class="who"><b>${esc(myName())}</b><span>${room?(con?'You, online':'Connecting…'):'You'}</span></div><button data-on="edit">Change look</button></div>`;
     if(gr&&online()){
-      h+=`<p class="onnote">Playing with <b>${esc(oppName)}</b>${opp?'':gr.ended?', who left the game':', who is away right now. The game carries on when they come back'}.</p>`;
+      h+=`<p class="onnote">Playing with <b>${esc(oppName)}</b>${gr.lost?'. Reconnecting to the table…':opp?'.':gr.ended?', who left the game.':', who is away right now. The game carries on when they come back.'}</p>`;
       if(!room&&link.code)h+=`<p class="onnote">Game code <b>${esc(link.code)}</b>${!opp&&(link.stat==='net'||link.stat==='noload')?'. Reconnecting…':''}</p>`;
       h+=gr.ended?`<div class="sprow"><button data-on="leave">Leave game</button>${room?'':'<button class="pri" data-on="rehost">New online game</button>'}</div>`
         :`<div class="sprow"><button data-on="restart">Restart game</button><button data-on="leave">Leave game</button></div>`;
@@ -2302,7 +2530,7 @@ function onRender(){
       h+=`<p class="onnote">Waiting for <b>${esc(t?pName(t):'them')}</b> to accept…</p><button data-on="cancel">Cancel invite</button>`;
     }else{
       const ps=lobbyPeers(),me=myPeer();
-      h+='<div class="ol">Here now</div>';
+      h+=matchRow()+'<div class="ol">Here now</div>';
       if(!ps.length)h+='<p class="onnote">Nobody else has this page open right now. Send it to a friend and ask them to open it. They show up here, and you can invite them to a game.</p>';
       else h+='<div class="onlist">'+ps.map(p=>{const pl=p.presence.pool,busy=pl.st==='game'||pl.st==='wait'&&pl.inv!==me,inv=pl.inv===me&&pl.st==='wait';
         const sub=p.isMe?'You, in another tab':busy?'In a game':inv?'Invited you':'Free to play';
@@ -2319,15 +2547,19 @@ function onRender(){
 }
 $('onbody').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const a=b.dataset.on,p=b.dataset.p;
-  if(a==='invite')invite(p);else if(a==='accept')acceptInvite(p);else if(a==='cancel')cancelInvite();
-  else if(a==='restart'){closeOn();newOnlineGame(true)}else if(a==='leave')leaveGame();
+  if(/^m[1357]$/.test(a)){set.match=+a.slice(1);saveSet();onRender()}
+  else if(a==='invite')invite(p);else if(a==='accept')acceptInvite(p);else if(a==='cancel')cancelInvite();
+  else if(a==='restart'){closeOn();newOnlineGame(true,true)}else if(a==='leave')leaveGame();
   else if(a==='edit'){closeOn();openAv(0)}
   else if(a==='host')hostLink();else if(a==='rehost'){leaveGame();openOn();hostLink()}else if(a==='lcancel')cancelLink();
   else if(a==='copy')copyLink(b);else if(a==='share')shareLink();
 });
 $('onbody').addEventListener('submit',e=>{e.preventDefault();const i=$('jcode');if(i)joinLink(i.value)});
 $('onbody').addEventListener('input',e=>{if(e.target.id==='jcode'){const v=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);if(v!==e.target.value)e.target.value=v}});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&gr&&gr.poke)gr.poke()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&gr&&gr.poke)gr.poke(false)});
+addEventListener('online',()=>{if(gr&&gr.poke)gr.poke(true)});
+addEventListener('pagehide',()=>{if(gr&&gr.closing)gr.closing()});
+try{const nc=navigator.connection;if(nc&&nc.addEventListener)nc.addEventListener('change',()=>{if(gr&&gr.poke)gr.poke(true)})}catch(e){}
 $('ondone').addEventListener('click',closeOn);
 $('onm').addEventListener('click',e=>{if(e.target.id==='onm')closeOn()});
 $('tyes').addEventListener('click',()=>{if(toastPeer)acceptInvite(toastPeer)});
@@ -2365,6 +2597,7 @@ function loadLevel(i,again){
   say(L.d+(trick.att>1?` Try ${trick.att}.`:''));
 }
 function startTrick(i){
+  coinStop();
   game='trick';applyParty(null);match={n:1,w:[0,0],g:0};rec=null;lastRec=null;peekOn=false;peeks=[EXTN[set.ext],EXTN[set.ext]];moodT.forEach(clearTimeout);
   loadLevel(Math.max(0,Math.min(TL.length-1,i|0)));
 }
@@ -2407,13 +2640,18 @@ function trickEnd(fresh){
   const show=()=>{if(tok!==gameId||!over)return;$('over').hidden=false;$('again').focus({preventScroll:true});celebrate()};
   if(fresh&&set.replay>0){lastRec.cap='Level complete!';startReplay(lastRec,{then:show})}else show();
 }
-$('again2').addEventListener('click',()=>{if(game==='trick'){$('over').hidden=true;stopShow();loadLevel(trick.i)}});
+$('again2').addEventListener('click',()=>{if(game==='trick'){$('over').hidden=true;stopShow();loadLevel(trick.i)}else if(party)spinNew()});
+/* between games of a match: spin for a different table, keep the score */
+function spinNew(){
+  const on=mode==='online',ids=partyIds(on),pool=ids.filter(id=>id!==party);$('over').hidden=true;stopShow();
+  spinFor(pool.length?pool:ids,on,id=>{pnext=tableNext=id;if(on){if(gr)newOnlineGame();else leaveGame()}else newGame(true)});
+}
 
 /* ---------- party table: themed tables that each mix two twists ---------- */
 const GREEN={c:['#26a062','#156c3d'],k:['#21985a','#177a46','#0d4a2a']};
 const PARTY={
   ice:{t:'Ice Rink',s:'Balls glide far. Sink any ball in the gold pocket to shoot again.',col:'#8fd0ea',
-    th:{c:['#9fd6ec','#3f86ab'],k:['#e6f6ff','#b4dcf0','#5c8fae'],fx:'ice'},px:{rl:RL*.28,sl:SL*.45,lucky:1,simk:2.6}},
+    th:{c:['#9fd6ec','#3f86ab'],k:['#e6f6ff','#b4dcf0','#5c8fae'],fx:'ice'},px:{rl:RLP*.28,sl:SL*.45,lucky:1,simk:2.6}},
   pinball:{t:'Pinball',s:'Super bouncy cushions and four pop bumpers.',col:'#b04cff',
     th:{c:['#7a3bd1','#2c0f63'],k:['#ff7ad9','#d63fb0','#6a1458'],fx:'grid'},px:{bounce:1,bump:[[360,118],[360,382],[575,150],[575,350]].map(([x,y])=>({x,y,r:15}))}},
   space:{t:'Space',s:'A black hole bends shots and swallows balls. The portals are linked.',col:'#2a2370',
@@ -2429,7 +2667,7 @@ const hasGyro=()=>'DeviceOrientationEvent' in window&&matchMedia('(pointer:coars
 const partyIds=on=>Object.keys(PARTY).filter(k=>k!=='gyro'||(!on&&hasGyro()));
 function applyParty(id){
   id=PARTY[id]?id:null;const same=id===party;party=id;resetPX();pockets.length=6;
-  if(id){const x=PARTY[id].px;Object.assign(PX,{on:1},x,{bump:(x.bump||[]).map(k=>({...k,bump:1})),portal:(x.portal||[]).map(q=>({...q})),tilt:[0,0]});
+  if(id){const x=PARTY[id].px;Object.assign(PX,{on:1,rl:RLP},x,{bump:(x.bump||[]).map(k=>({...k,bump:1})),portal:(x.portal||[]).map(q=>({...q})),tilt:[0,0]});
     if(PX.hole){const h=PX.hole={...x.hole};pockets.push({x:h.x,y:h.y,r:16,hole:1,ax:h.x,ay:h.y,dx:0,dy:0,test:b=>(b.x-h.x)**2+(b.y-h.y)**2<h.core*h.core})}
     if(PX.gyro)gyroStart()}
   if(!same&&tctx)paintTable();gk='';cflash=[];
@@ -2438,7 +2676,7 @@ function applyParty(id){
 function partyRoll(){
   if(!party)return;
   if(PX.lucky>=0){let k;do k=Math.random()*6|0;while(k===PX.lucky);PX.lucky=k}
-  if(PX.tiltOn){const a=Math.random()*6.2832,m=(.5+Math.random()*.35)*RL;PX.tilt=[Math.cos(a)*m,Math.sin(a)*m]}
+  if(PX.tiltOn){const a=Math.random()*6.2832,m=(.5+Math.random()*.35)*RLP;PX.tilt=[Math.cos(a)*m,Math.sin(a)*m]}
   gk='';
 }
 function drawParty(now){
@@ -2459,7 +2697,7 @@ function drawParty(now){
     for(let i=0;i<4;i++){const a=(q===PX.portal[0]?1:-1)*now/400+i*1.571;ctx.beginPath();ctx.arc(q.x,q.y,q.r+2,a,a+.9);ctx.stroke()}}
   cflash=cflash.filter(f=>now-f.t<320);for(const f of cflash){const k=1-(now-f.t)/320;ctx.fillStyle=`rgba(255,140,230,${.55*k})`;ctx.beginPath();ctx.arc(f.x,f.y,R*(1.4+1.6*(1-k)),0,7);ctx.fill()}
   const [gx,gy]=PX.tilt,m=Math.hypot(gx,gy);
-  if(m>2){const ux=gx/m,uy=gy/m,L=60+110*Math.min(1,m/(.85*RL)),x0=W/2-ux*L/2,y0=H/2-uy*L/2,x1=W/2+ux*L/2,y1=H/2+uy*L/2,nx=-uy,ny=ux;
+  if(m>2){const ux=gx/m,uy=gy/m,L=60+110*Math.min(1,m/(.85*RLP)),x0=W/2-ux*L/2,y0=H/2-uy*L/2,x1=W/2+ux*L/2,y1=H/2+uy*L/2,nx=-uy,ny=ux;
     ctx.strokeStyle='rgba(255,255,255,.28)';ctx.fillStyle='rgba(255,255,255,.28)';ctx.lineWidth=14;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1-ux*18,y1-uy*18);ctx.stroke();ctx.lineCap='butt';
     ctx.beginPath();ctx.moveTo(x1+ux*10,y1+uy*10);ctx.lineTo(x1-ux*26+nx*26,y1-uy*26+ny*26);ctx.lineTo(x1-ux*26-nx*26,y1-uy*26-ny*26);ctx.fill()}
 }
@@ -2471,18 +2709,24 @@ function gyroEv(e){
   const a=((screen.orientation&&screen.orientation.angle)||window.orientation||0)%360,dg=g-gz.g,db=b-gz.b;
   let sx,sy;if(a===90){sx=db;sy=-dg}else if(a===270||a===-90){sx=-db;sy=dg}else if(a===180){sx=-dg;sy=-db}else{sx=dg;sy=db}
   const I=M.inverse(),p0=I.transformPoint(new DOMPoint(0,0)),p1=I.transformPoint(new DOMPoint(sx,sy)),vx=p1.x-p0.x,vy=p1.y-p0.y,l=Math.hypot(vx,vy),deg=Math.hypot(sx,sy);
-  const mag=deg<1.5?0:Math.min(1,(deg-1.5)/20)*.85*RL,tx=l?vx/l*mag:0,ty=l?vy/l*mag:0;
+  const mag=deg<1.5?0:Math.min(1,(deg-1.5)/20)*.85*RLP,tx=l?vx/l*mag:0,ty=l?vy/l*mag:0;
   PX.tilt=[PX.tilt[0]*.7+tx*.3,PX.tilt[1]*.7+ty*.3];
 }
 function gyroStart(){gz=null;if(!gyroLive){gyroLive=true;addEventListener('deviceorientation',gyroEv)}
-  const t0=performance.now();setTimeout(()=>{if(party==='gyro'&&gyroSeen<t0)say('No tilt sensor here. Try it on a phone, from the home-screen app.')},2500)}
+  /* no tilt yet: say so, after a table spin or coin toss has finished (then after its message) */
+  const t0=performance.now(),tip='No tilt sensor here. Try it on a phone, from the home-screen app.';let waited=false;
+  const chk=()=>{if(party!=='gyro'||gyroSeen>=t0)return;if(wheelRun||tossing){waited=true;return setTimeout(chk,500)}
+    const m=$('msgt').textContent;if(m.includes(tip))return;say(waited&&m?m+' '+tip:tip)};
+  setTimeout(chk,2500)}
 function gyroAsk(){try{const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==='function')D.requestPermission().catch(()=>{})}catch(e){}}
 /* surprise: a roulette wheel picks the table */
 let wheelRun=null;
-function spinWheel(ids,cb){
-  const cvw=$('whcv'),g=cvw.getContext('2d'),n=ids.length,seg=6.2832/n,pick=Math.random()*n|0,turns=4+Math.random()*1.5|0;
-  const target=turns*6.2832+(n-pick-.5)*seg+(Math.random()-.5)*seg*.6,dur=3300,t0=performance.now();let lastSeg=-1,done=false;
-  $('rwheel').hidden=false;$('wht').textContent='Spinning…';$('whd').textContent='';
+function spinWheel(ids,cb,o){
+  if(wheelRun)wheelRun.stop();
+  o=o||{p:Math.random()*ids.length|0,tu:4+Math.random()*1.5|0,j:Math.random()-.5};
+  const cvw=$('whcv'),g=cvw.getContext('2d'),n=ids.length,seg=6.2832/n,pick=o.p,turns=o.tu;
+  const target=turns*6.2832+(n-pick-.5)*seg+o.j*seg*.6,dur=3300,t0=performance.now();let lastSeg=-1,done=false;
+  $('rwheel').hidden=false;$('wht').textContent=o.who?`${o.who} is spinning…`:'Spinning…';$('whd').textContent='';
   const drawW=rot=>{const S=640,c=S/2,r=c-16;g.clearRect(0,0,S,S);
     g.save();g.translate(c,c);g.rotate(rot);
     ids.forEach((id,i)=>{const a0=-Math.PI/2+i*seg;g.fillStyle=PARTY[id].col;g.beginPath();g.moveTo(0,0);g.arc(0,0,r,a0,a0+seg);g.closePath();g.fill();
@@ -2492,18 +2736,67 @@ function spinWheel(ids,cb){
     g.fillStyle='#16100c';g.beginPath();g.arc(c,c,34,0,7);g.fill();g.strokeStyle='#ffd166';g.lineWidth=6;g.stroke();
     g.fillStyle='#ffd166';g.beginPath();g.moveTo(c-22,4);g.lineTo(c+22,4);g.lineTo(c,54);g.closePath();g.fill();g.strokeStyle='#16100c';g.lineWidth=3;g.stroke()};
   const fin=()=>{if(done)return;done=true;drawW(target);const id=ids[pick];$('wht').textContent=PARTY[id].t+'!';$('whd').textContent=PARTY[id].s;sound('pocket',1200);
-    setTimeout(()=>{$('rwheel').hidden=true;wheelRun=null;cb(id)},1500)};
+    if(o.onFin)o.onFin();run.t=setTimeout(()=>{if(wheelRun===run){$('rwheel').hidden=true;wheelRun=null}cb(id)},o.k?4000:1500)};
   const tick=now=>{if(done)return;const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3.4),rot=target*e;drawW(rot);
     const sg=Math.floor((rot+seg*.5)/seg);if(sg!==lastSeg){lastSeg=sg;sound('ball',260)}
     if(k<1)requestAnimationFrame(tick);else fin()};
-  wheelRun={fin};$('rwheel').onclick=()=>{if(wheelRun&&performance.now()-t0>400)fin()};requestAnimationFrame(tick);
+  const run=wheelRun={fin,o,t:0,stop:()=>{done=true;clearTimeout(run.t);if(wheelRun===run){$('rwheel').hidden=true;wheelRun=null}}};
+  $('rwheel').onclick=()=>{if(wheelRun===run&&performance.now()-t0>400)fin()};requestAnimationFrame(tick);
+}
+/* online, the spin travels in presence so the other player watches the same wheel land on the same table */
+let whK='',seenWh='',spin0=false;
+function spinFor(ids,on,cb){
+  if(!(on&&gr))return spinWheel(ids,cb);
+  const os=opp&&opp.presence.st,o={p:Math.random()*ids.length|0,tu:4+Math.random()*1.5|0,j:Math.round((Math.random()-.5)*1000)/1000},
+    w={k:Math.random().toString(36).slice(2,10),gn:Math.max(gn,os?os.gn|0:0)+1,ids:ids.slice(),p:o.p,tu:o.tu,j:o.j,f:0};
+  o.mine=1;whK=w.k;gr.presence({wh:w}).catch(()=>{});say('Spinning for a table…');
+  o.onFin=()=>{if(gr&&whK===w.k)gr.presence({wh:{...w,f:1}}).catch(()=>{})};
+  spinWheel(ids,cb,o);
+}
+function remoteWheel(w){
+  if(w.k===seenWh){if(w.f&&wheelRun&&wheelRun.o.k===w.k)wheelRun.fin();return}
+  seenWh=w.k;
+  if(!(num(w.gn)>gn)||w.f)return;
+  if(wheelRun&&!wheelRun.o.k&&(seat===0||!wheelRun.o.mine))return;
+  const ids=w.ids.filter(id=>typeof id==='string'&&PARTY[id]&&id!=='gyro'),p=w.p;
+  if(!ids.length||ids.length!==w.ids.length||!Number.isInteger(p)||p<0||p>=ids.length)return;
+  $('over').hidden=true;stopShow();say(`${oppName} is spinning for a table…`);
+  const g0=gn;
+  spinWheel(ids,()=>{if(gn!==g0||!online())return;if(over){$('over').hidden=false}say(`Waiting for ${oppName} to start the game…`)},{p,tu:Math.max(3,Math.min(7,w.tu|0)),j:Math.max(-.5,Math.min(.5,num(w.j))),k:w.k,who:oppName});
 }
 const pickParty=ids=>set.pm!=='surprise'&&ids.includes(set.pm)?set.pm:ids.includes(pnext)?pnext:(pnext=ids[Math.random()*ids.length|0]);
+let tableNext=null;
+/* who breaks: a coin toss (or taking turns) decides the first game of a match; breaks then alternate */
+let brk0=0,lastBrk=1,flipNow=false,booted=false,seenCf=0,cfGn=-1,tossing=false,coinT=[],coinFin=null,cfW=-1,coinMsg='';
+function coinStop(){coinT.forEach(clearTimeout);coinT=[];coinFin=null;if(tossing){tossing=false;$('coin').hidden=true;panels()}}
+/* Enter, Space or Escape skips the toss, and keys never reach the table under it */
+document.addEventListener('keydown',e=>{if(tossing&&coinFin){e.preventDefault();e.stopPropagation();if(e.key==='Enter'||e.key===' '||e.key==='Escape')coinFin()}},true);
+function breaker(){
+  flipNow=false;let b;
+  if(match.n>1&&match.g>0)b=(brk0+match.g)%2;
+  else if(!booted){b=brk0=0;booted=true}
+  else if(set.brk===1)b=brk0=1-lastBrk;
+  else{b=brk0=Math.random()<.5?0:1;flipNow=true}
+  return lastBrk=b;
+}
+const who=p=>mode==='cpu'?(p?'Computer':'You'):online()?(p===seat?'You':oppName):names[p];
+function coinFlip(w,then){
+  coinStop();cfW=w;const el=$('coin'),c=$('coinc'),red=matchMedia('(prefers-reduced-motion: reduce)').matches,tok=gameId;let done=false;
+  const msg=coinMsg=$('msgt').textContent==='Coin toss…'?coinMsg:$('msgt').textContent;say('Coin toss…');tossing=true;panels();
+  $('cf0').textContent=who(0);$('cf1').textContent=who(1);$('cft').textContent='Coin toss';$('cfd').textContent='';el.hidden=false;
+  const end=(6+(w?.5:0))*360;
+  if(c.getAnimations)c.getAnimations().forEach(a=>a.cancel());
+  if(!red&&c.animate)c.animate([{transform:'translateY(0) rotateY(0deg)'},{transform:`translateY(${-Math.round(Math.min(70,innerHeight*.1))}px) rotateY(${end*.55}deg)`,offset:.45},{transform:`translateY(0) rotateY(${end}deg)`}],{duration:1500,easing:'cubic-bezier(.25,.6,.3,1)',fill:'forwards'});
+  else c.style.transform=`rotateY(${end}deg)`;
+  const show=()=>{if(done)return;const u=who(w);$('cft').textContent=u==='You'?'You break!':`${u} breaks!`;sound('ball',900)};
+  const fin=()=>{if(done)return;show();done=true;coinT.forEach(clearTimeout);coinT=[];coinFin=null;el.hidden=true;tossing=false;panels();if($('msgt').textContent==='Coin toss…')say(msg);if(then&&tok===gameId)then()};
+  coinT=[setTimeout(show,red?0:1520),setTimeout(fin,red?1100:2500)];coinFin=fin;el.onclick=fin;
+}
 function rollParty(then,on){
-  if(set.game!=='party'){pnext=null;return then()}
+  if(set.game!=='party'){pnext=tableNext=null;return then()}
   const ids=partyIds(on);
-  if(set.pm!=='surprise'){pnext=ids.includes(set.pm)?set.pm:ids[0];return then()}
-  spinWheel(ids,id=>{pnext=id;then()});
+  if(set.pm!=='surprise'){pnext=tableNext=ids.includes(set.pm)?set.pm:ids[0];return then()}
+  spinFor(ids,on,id=>{pnext=tableNext=id;then()});
 }
 
 /* ---------- stats, kept on this device ---------- */
@@ -2699,9 +2992,10 @@ $('mninst').addEventListener('click',()=>{if(instEv){instEv.prompt();instEv=null
 function newGame(keep){
   if(set.game==='trick'&&!online()){$('over').hidden=true;stopShow();return startTrick(set.lv)}
   stopReplay(false);rec=null;lastRec=null;visit=0;myShots=0;gameSkill=set.cpu;called=null;callLock=false;
-  if(!online()){game=set.game==='9'?'9':'8';const ids=partyIds(false);applyParty(set.game==='party'?pickParty(ids):null)}
+  if(!online()){game=set.game==='9'?'9':'8';const ids=partyIds(false),tn=tableNext;tableNext=null;
+    applyParty(set.game!=='party'?null:ids.includes(tn)?tn:keep&&ids.includes(party)?party:pickParty(ids))}
   if(!keep||matchDone())match={n:set.match,w:[0,0],g:0};
-  gameId++;rack();cur=match.n>1?match.g%2:0;groups=[null,null];hand=true;kitchen=true;isBreak=true;over=false;moving=false;shot=null;cpuBusy=false;
+  coinStop();gameId++;rack();cur=breaker();groups=[null,null];hand=true;kitchen=true;isBreak=true;over=false;moving=false;shot=null;cpuBusy=false;
   aim=cur?Math.PI:0;sinking=[];spin={x:0,y:0};peekOn=false;peeks=[EXTN[set.ext],EXTN[set.ext]];shotNo=0;uiKey='';gk='';partyRoll();
   names=mode==='cpu'?['You','Computer']:[avName(0),avName(1)];
   stopShow();moodT.forEach(clearTimeout);moods=['idle','idle'];
@@ -2710,7 +3004,8 @@ function newGame(keep){
   if(party)say(`${ms}${PARTY[party].s} ${mode==='two'?`${names[cur]} breaks.`:`${turnText(cur)} to break.`}`);
   else say(ms+(game==='9'?`9-Ball: always hit the lowest ball first. ${mode==='two'?`${names[cur]} breaks.`:`${turnText(cur)} to break.`}`
     :mode==='two'?`${names[cur]} breaks. Drag to aim, roll the wheel to fine-tune.`:`${turnText(cur)} to break. Drag to aim, roll the wheel to fine-tune.`));
-  if(mode==='cpu'&&cur===1)setTimeout(cpuMove,900);
+  if(flipNow)coinFlip(cur,()=>{if(mode==='cpu'&&cur===1)cpuLater(500)});
+  else if(mode==='cpu'&&cur===1)cpuLater(900);
 }
 function syncTitle(){document.querySelector('h1').textContent=game==='trick'?'Trick shots':party?PARTY[party].t:game==='9'?'9 Ball':'8 Ball'}
 const BALLIC=(c,n,st)=>`<svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="bc${n}"><circle cx="20" cy="20" r="18"/></clipPath></defs><circle cx="20" cy="20" r="18" fill="${st?'#f6f3ea':c}"/>${st?`<rect x="0" y="11" width="40" height="18" fill="${c}" clip-path="url(#bc${n})"/>`:''}<circle cx="20" cy="20" r="8.5" fill="#f6f3ea"/><text x="20" y="24.5" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="800" font-size="12" fill="#121212">${n}</text><ellipse cx="13" cy="10" rx="5" ry="2.6" transform="rotate(-35 13 10)" fill="#fff" opacity=".45"/></svg>`;
@@ -2724,7 +3019,7 @@ let gmPick={g:'8',m:1,lv:0,pm:'surprise'};
 function renderGm(){
   $('gmgrid').innerHTML=GAMES.filter(x=>!(x.solo&&online())).map(x=>`<button class="gmc" data-g="${x.id}" aria-pressed="${x.id===gmPick.g}">${x.ic}<b>${x.t}</b><span>${x.d}</span></button>`).join('');
   for(const b of $('matchseg').children)b.setAttribute('aria-pressed',String(+b.dataset.v===gmPick.m));
-  const tr=gmPick.g==='trick',pt=gmPick.g==='party';$('lvopt').hidden=!tr;$('mtopt').hidden=tr;$('pmopt').hidden=!pt;
+  const tr=gmPick.g==='trick',pt=gmPick.g==='party';$('lvopt').hidden=!tr;$('mtopt').hidden=tr;$('gmfoot').classList.toggle('solo',tr);$('pmopt').hidden=!pt;
   if(pt){const ids=partyIds(online());if(gmPick.pm!=='surprise'&&!ids.includes(gmPick.pm))gmPick.pm='surprise';
     $('pmgrid').innerHTML=[['surprise','Surprise me','Spin the wheel','conic-gradient(#8fd0ea 0 25%,#b04cff 0 50%,#2a2370 0 75%,#e0485f 0)']].concat(ids.map(id=>[id,PARTY[id].t,'',PARTY[id].col]))
       .map(([id,t,d,bg])=>`<button class="pmc" data-p="${id}" aria-pressed="${id===gmPick.pm}"><i style="background:${bg}"></i><b>${t}</b>${d?`<span>${d}</span>`:''}</button>`).join('');
@@ -2735,7 +3030,10 @@ function openGm(){const nx=tstars.findIndex(v=>!v);gmPick={g:party?'party':game,
 $('pmgrid').addEventListener('click',e=>{const b=e.target.closest('.pmc');if(b){gmPick.pm=b.dataset.p;renderGm()}});
 $('lvgrid').addEventListener('click',e=>{const b=e.target.closest('.lv');if(b){gmPick.lv=+b.dataset.i;renderGm()}});
 function closeGm(){$('gm').hidden=true}
-$('gmgrid').addEventListener('click',e=>{const b=e.target.closest('.gmc');if(b){gmPick.g=b.dataset.g;renderGm()}});
+$('gmgrid').addEventListener('click',e=>{const b=e.target.closest('.gmc');if(!b)return;gmPick.g=b.dataset.g;renderGm();
+  const l=$(gmPick.g==='party'?'pmopt':'lvopt'),c=$('gm').firstElementChild;if(l.hidden)return;
+  const r=l.getBoundingClientRect(),top=c.querySelector('.avhead').getBoundingClientRect().bottom,bot=$('gmfoot').getBoundingClientRect().top;
+  if(r.bottom>bot)c.scrollBy({top:Math.min(r.bottom-bot+10,r.top-top-6),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 $('matchseg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){gmPick.m=+b.dataset.v;renderGm()}});
 $('gmclose').addEventListener('click',closeGm);$('gm').addEventListener('click',e=>{if(e.target.id==='gm')closeGm()});
 $('gmstart').addEventListener('click',()=>{
